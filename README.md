@@ -1,4 +1,4 @@
-# 🌐 Lê Thanh Hải - SOC & NOC Analyst - PRUPER TEAM
+# th4nhh4i — Cybersecurity Portfolio
 
 Welcome to my personal cybersecurity portfolio and CV website, showcasing my knowledge and technical skills in SOC (Security Operations Center) and NOC (Network Operations Center) analysis, as well as my frontend development abilities.
 
@@ -35,10 +35,10 @@ Welcome to my personal cybersecurity portfolio and CV website, showcasing my kno
 - `index.html`, `blog.html` — public entry pages for GitHub Pages.
 - `assets/css/`, `assets/js/` — shared styles and page scripts.
 - `images/` — site images, CTF covers, and cursor assets.
-- `src/` — source for the interactive 3D Cyber Journey and its data.
+- `src/roadmap3d.js` — interactive 3D Cyber Journey; milestones come from the cards in `index.html`.
+- `src/map-layout.js`, `src/map-cityscape.js` — the 2D fallback map and scenery.
 - `vendor/` — local Three.js modules used by the static site.
 - `blog/`, `wu/` — lab notes and CTF writeups.
 - `docs/labs/` — original lab reports in Word format.
-- `docs/cyber-3d-roadmap.md` — Cyber Journey planning notes.
 
 Run `npm install` then `npm run dev` for a local preview. The HTML and asset files in the repository root are served directly by GitHub Pages.

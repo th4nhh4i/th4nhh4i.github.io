@@ -21,7 +21,7 @@ if (viewport && source) {
     <div class="roadmap3d-yearnav" aria-label="Chọn giai đoạn"><button type="button" data-year="2023">2023</button><button type="button" data-year="2024">2024</button><button type="button" data-year="2025">2025</button><button type="button" data-year="2026">2026</button></div>
     <div class="roadmap3d-actions"><button type="button" data-action="zoom-in" aria-label="Phóng to mô hình">+</button><button type="button" data-action="zoom-out" aria-label="Thu nhỏ mô hình">−</button><button type="button" data-action="overview">Toàn cảnh ↗</button></div>
     <div class="roadmap3d-card" hidden><button class="roadmap3d-card-close" type="button" aria-label="Đóng chi tiết">×</button><span class="roadmap3d-card-meta"></span><h3></h3><p></p><div class="roadmap3d-card-nav"><button type="button" data-step="-1" aria-label="Xem cột mốc trước">← <span>Trước</span></button><small class="roadmap3d-card-count" aria-live="polite"></small><button type="button" data-step="1" aria-label="Xem cột mốc tiếp theo"><span>Tiếp</span> →</button></div></div>
-    <div class="roadmap3d-caption">01 / ORIGIN <span>→</span> 39 / NEXT CHAPTER</div>`;
+    <div class="roadmap3d-caption">01 / ORIGIN <span>→</span> ${String(entries.length).padStart(2, '0')} / NEXT CHAPTER</div>`;
 
   let renderer;
   try {

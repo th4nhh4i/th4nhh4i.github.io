@@ -29,7 +29,7 @@
   });
 
   const last = points.at(-1);
-  const finish = { x: 2800, y: last.y + 22, row: last.row };
+  const finish = { x: Math.min(width - 120, last.x + 370), y: last.y + 22, row: last.row };
   const routePoints = [...points, finish];
   let route = 'M ' + routePoints[0].x + ' ' + routePoints[0].y;
   for (let i = 1; i < routePoints.length; i++) {
