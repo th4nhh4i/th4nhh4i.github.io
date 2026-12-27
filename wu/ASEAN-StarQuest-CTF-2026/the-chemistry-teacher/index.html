@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Lần theo manh mối Reddit và bảy ảnh đối chiếu để tìm giao lộ Wuchang và biển hiệu BOSCH.">
+  <title>The Chemistry Teacher · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}    .wu-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(174px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:24px 0}.wu-info div{padding:14px 15px;background:var(--panel)}.wu-info dt{color:var(--purple);font:12px 'DM Mono',monospace}.wu-info dd{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}.wu-body h3{line-height:1.5;margin-top:36px}.wu-body p strong{color:var(--text)}.wu-body pre{white-space:pre;overflow-x:auto}.wu-body pre code{font-size:13px}.wu-body .wu-flag code{white-space:normal;overflow-wrap:anywhere}
+.wu-body .research-table{overflow-x:auto}.wu-body table{border-collapse:collapse;min-width:620px;width:100%;font-size:13px}.wu-body th,.wu-body td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}.wu-body th{background:var(--panel);color:var(--lime)}.wu-body blockquote{border-left:4px solid var(--purple);margin:20px 0;padding:8px 17px;background:var(--panel)}.wu-body h4{font-size:16px;color:var(--lime);margin:30px 0 10px}.wu-body figure img{max-height:650px;object-fit:contain}.wu-body .wu-flag code{overflow-wrap:anywhere;white-space:normal}.wu-body pre{white-space:pre-wrap}.wu-body a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">STARQUEST 2026 · OSINT · ĐÀI BẮC</div><h1>The Chemistry Teacher</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-19">19/12/2026</time><span>15 / 15</span></div></header>
+<dl class="wu-info"><div><dt>title</dt><dd>The Chemistry Teacher</dd></div><div><dt>ctf</dt><dd>ASEAN StarQuest CTF 2026</dd></div><div><dt>date</dt><dd>2026-12-19</dd></div><div><dt>category</dt><dd>osint</dd></div><div><dt>difficulty</dt><dd>medium</dd></div><div><dt>points</dt><dd>null</dd></div><div><dt>flag_format</dt><dd>AJCCBC{...}</dd></div><div><dt>author</dt><dd>Th4nhH4i</dd></div></dl>
+<p class="wu-intro">Bài OSINT này đi từ tài liệu hóa học qua bài đăng Reddit đến một ngã tư ở Đài Bắc. Mình giải thích vì sao các chi tiết trong ảnh xác nhận giao lộ Wuchang, rồi đọc đúng tên cửa hàng nằm sau biển xanh.</p><nav class="wu-toc"><ul><li><a href="#summary">Summary</a></li><li><a href="#s1">Step 1 · Từ tài liệu tới Ortity</a></li><li><a href="#s2">Step 2 · Tên chó Oliang</a></li><li><a href="#flag1">Flag 1</a></li><li><a href="#s3">Step 3 · Tìm giao lộ Wuchang</a></li><li><a href="#s4">Step 4 · Biển hiệu BOSCH</a></li><li><a href="#flag2">Flag 2</a></li><li><a href="#s5">Step 5 · Dữ liệu thực hành</a></li><li><a href="#result">Flag hoàn chỉnh</a></li></ul></nav><article class="wu-body">
+<h2 id="summary">Summary</h2><p>Bài này gồm hai câu hỏi liên tiếp: tên con chó trong bài đăng của Ortity và tên cửa hàng phía sau biển xanh. Mình kết hợp manh mối tài liệu, ảnh ngã tư và bằng chứng địa lý. Phần Wuchang là nghiên cứu chi tiết cho câu thứ hai của cùng một challenge.</p>
+<h2 id="solution">Solution</h2><h3 id="s1">Step 1: Từ trang lưu trữ đến người đăng manh mối</h3><p>Tài liệu Batch-42 trong ghi chép ghi <code>Authorized &amp; Verified by: Ortity</code> và nhắc tới bài đăng Reddit mới nhất. Mình theo dấu tài khoản được nêu đích danh. Những đường dẫn backup và admin xuất hiện trong bài là dữ liệu mồi, không phải điều kiện để trả lời hai câu hỏi.</p>
+<h3 id="s2">Step 2: Tên con chó và ảnh ngã tư</h3><p>Bài đăng cho biết tên chó <strong>Oliang</strong> và có ảnh cần phân tích. Ghi chép xác nhận câu thứ nhất thành công, trả mảnh Flag 1 cùng token phiên cho câu thứ hai. Mình không công bố token phiên.</p>
+<h4 id="flag1">Flag 1 · câu hỏi về tên con chó</h4><p>Mình trả lời <strong>Oliang</strong>. Cổng xác minh trả mảnh đầu và một token để tiếp tục câu thứ hai; token không phải một phần flag.</p><pre><code>AJCCBC{0s1nt_tr4ck3r_</code></pre>
+<h3 id="s3">Step 3: Tìm giao lộ Wuchang từ bức ảnh</h3><p>Trong ảnh có một biển xanh ngay trước mắt, nhưng phóng to chỉ thấy những ô vuông. Chi tiết giúp tìm được tên đường lại nằm dưới bánh chiếc ô tô trắng. Đó là <strong>hai hàng ô vàng chạy dọc hai mép vạch sang đường</strong>. Chúng dẫn mình đến dữ liệu giao thông của Đài Bắc. Bãi xe bên kia đường giúp thu hẹp phạm vi, còn Street View xác nhận đúng khung hình.</p>
+<figure id="hinh-1"><img alt="Toàn cảnh ban đầu với biển xanh bị làm mờ bên trái, bãi xe ở giữa và chiếc ô tô trắng trên vạch sang đường" src="hinh/01-anh-ban-dau.jpg" loading="lazy"><figcaption>Hình 1. Ảnh ban đầu. Thử nhìn từ trái sang phải và ghi lại những gì bạn có thể nhận ra nếu đứng ở góc đường đối diện.</figcaption></figure>
+<blockquote>
+<p><strong>Vị trí đã xác minh</strong><br>Đường Wuchang (五常街) giao với ngõ 39, đoạn 3 đường Minquan East (民權東路三段39巷), quận Zhongshan (Trung Sơn), Đài Bắc, Đài Loan.<br><a href="https://www.google.com/maps/@25.0642229,121.542541,4a,90y,313h,94t/data=!3m4!1e1!3m2!1sQ61O4kMTWjoD6GZeZwX5yw!2e0">Mở đúng ảnh Street View tháng 1/2025</a> · <a href="https://www.google.com/maps?q=25.0642229,121.542541">Xem điểm chụp trên bản đồ</a></p>
+</blockquote>
+<h4 id="geo-1">1. Chọn những chi tiết có thể kiểm tra</h4>
+<p>Trên Windows, bạn có thể nhấp chuột phải vào ảnh, chọn <strong>Properties → Details</strong> và tìm mục <strong>GPS</strong>. Bản JPEG trong bài có kích thước 3.024 × 1.376 pixel và không chứa tọa độ GPS. Mình cũng không đọc được tên đường từ biển xanh đã bị làm mờ.</p>
+<p>Thay vì cố đoán chữ, mình ghi lại bốn nhóm dấu hiệu, mỗi nhóm dùng cho một bước khác nhau.</p>
+<div class="sheet"><table>
+<thead>
+<tr>
+<th>Chi tiết trong ảnh</th>
+<th>Cách dùng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chữ Hán trên mặt đường, taxi vàng, nhiều xe máy, đèn tín hiệu đặt ngang</td>
+<td>Bắt đầu tra ở Đài Loan. Từng đặc điểm riêng lẻ cũng xuất hiện ở nơi khác.</td>
+</tr>
+<tr>
+<td>Hai hàng ô vàng xen kẽ, ôm lấy các sọc trắng</td>
+<td>Tìm tên kiểu vạch và những thành phố đã triển khai.</td>
+</tr>
+<tr>
+<td>Bãi xe ngoài trời ở góc ngã tư, dãy nhà cũ phía sau, tòa trắng có các thanh dọc ở đầu bên trái</td>
+<td>Đối chiếu vị trí các công trình trên bản đồ và ảnh chụp từ trên cao.</td>
+</tr>
+<tr>
+<td>Xe trắng nằm chéo trên vạch, người đi xe máy gần vạch dừng, taxi vàng cạnh cột đèn</td>
+<td>Giữ lại để kiểm tra xem có tìm được đúng lần Google ghi hình hay không.</td>
+</tr>
+</tbody></table></div>
+<h4 id="geo-2">2. Tra kiểu vạch sang đường bằng tiếng Trung</h4>
+<p>Mình bắt đầu bằng mô tả thứ nhìn thấy. Trong tiếng Trung phồn thể, <strong>斑馬線</strong> là vạch sang đường, <strong>黃色棋盤格</strong> là ô bàn cờ màu vàng, còn <strong>國小</strong> là trường tiểu học. Bạn có thể sao chép lần lượt hai truy vấn sau.</p>
+<pre><code class="language-text">台灣 斑馬線 兩側 黃色方格
+site:gov.taipei 行人穿越道線 黃色棋盤格 國小
+</code></pre>
+<p>Truy vấn đầu dẫn đến <a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=F2AFE106F20ADB99&amp;sms=72544237BBE4C5F6">thông báo thử nghiệm của Đài Bắc từ năm 2020</a>. Truy vấn sau dẫn đến <a href="https://pedestriansafety.gov.taipei/Results/strategy?id=270003000000000020&amp;page=1">danh sách công trình của Sở Giao thông Đài Bắc</a>. Thành phố đã mở rộng chương trình đến nhiều trường học. Vì vậy, nếu chỉ kiểm tra năm giao lộ thí điểm ban đầu, bạn sẽ bỏ sót Wuchang.</p>
+<figure id="hinh-2"><img alt="Ví dụ ở trường Yingqiao với hai dải ô vàng dọc vạch trắng, phía sau là hàng rào và hai ghế dài" src="hinh/01b-vach-vang.jpg" loading="lazy"><figcaption>Hình 2. Một địa điểm khác có cùng kiểu vạch, gần <a href="https://pedestriansafety.gov.taipei/Results/strategy_more?id=327272440130572288&amp;classId=270003000000000020">Trường tiểu học Yingqiao, Đài Bắc</a>. Hàng rào và hai chiếc ghế dài khác hẳn bãi xe trong Hình 1.</figcaption></figure>
+<p><a href="https://www.taichung.gov.tw/3233848/post">Đài Trung cũng dùng kiểu vạch này</a>. Mình ưu tiên kiểm tra Đài Bắc trước vì thành phố công bố cả ảnh giao lộ lẫn tọa độ đèn tín hiệu. Đến đây, Đài Bắc vẫn là một giả thuyết.</p>
+<h4 id="geo-3">3. Dùng bãi xe để lập danh sách giao lộ</h4>
+<figure id="hinh-3"><img alt="Phần phóng to của ảnh ban đầu cho thấy hai dãy ô tô, lối đi giữa bãi và hàng rào thấp sát vỉa hè" src="hinh/02-bai-do-xe.png" loading="lazy"><figcaption>Hình 3. Bãi đỗ nằm giữa đường và dãy nhà cũ. Hai hàng ô tô có lối đi ở giữa, cạnh dài của bãi chạy song song với đường.</figcaption></figure>
+<p>Từ trên cao, bãi xe này sẽ hiện ra như một hình chữ nhật dài và hẹp ở sát góc phố. Đây là đặc điểm có thể dùng để tìm hàng loạt giao lộ, kể cả khi chưa biết tên bất kỳ con đường nào.</p>
+<p>Mình ghép hai nguồn dữ liệu theo vị trí địa lý.</p>
+<ul>
+<li>Trong <a href="https://data.taipei/dataset/detail?id=0d639f73-cbcc-42c3-aa53-20efac199701">bảng dữ liệu đèn tín hiệu của Đài Bắc</a>, mình lấy tên giao lộ, kinh độ và vĩ độ. Sau khi lọc, có <strong>2.807 dòng</strong> dùng được. Một giao lộ có thể có nhiều dòng.</li>
+<li>Trên <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, mình lấy các vùng có nhãn <code>amenity=parking</code>, bỏ những bãi được ghi rõ là ngầm hoặc nhiều tầng. Trong phạm vi tra cứu có <strong>1.896 vùng bãi xe</strong>.</li>
+</ul>
+<p>Với từng bãi, mình tìm các điểm đèn tín hiệu gần đó. Mình giữ lại những bãi có chiều rộng khoảng 7–60 m, chiều dài 22–110 m, tâm ước tính cách đèn dưới 90 m và ít nhất một đỉnh của đường bao cách đèn tối đa 31 m. Các ngưỡng này do mình chọn để lọc sơ bộ từ ảnh. Chúng không phải số đo tại hiện trường.</p>
+<p>Kết quả còn <strong>166 cặp bãi xe và điểm đèn</strong>. Mình xếp những cặp có hình dạng và khoảng cách gần với ước lượng ban đầu lên trước. Đây là năm kết quả đầu của lần tra cứu này.</p>
+<div class="sheet"><table>
+<thead>
+<tr>
+<th align="right">Thứ tự</th>
+<th>Giao lộ theo dữ liệu thành phố</th>
+<th align="right">Kích thước bãi ước tính</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>農安街 × 吉林路</td>
+<td align="right">17 × 37 m</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>延平北六段 × 社中街南</td>
+<td align="right">19 × 40 m</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>大業路 × 雙全街</td>
+<td align="right">22 × 37 m</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>研究院二段12巷 × 57、58弄</td>
+<td align="right">18 × 49 m</td>
+</tr>
+<tr>
+<td align="right"><strong>5</strong></td>
+<td><strong>五常街 × 民權東三段39巷</strong></td>
+<td align="right"><strong>15 × 51 m</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Vì sao kết quả thứ năm đáng chú ý?</strong> Mình đã ước lượng bãi xe dài khoảng 39 m nên kết quả đầu tiên được xếp cao hơn. Khi tra thêm tên đường của từng ứng viên, mình tìm thấy <a href="https://atis.taipei.gov.tw/aspx/park/parkF.aspx?lang=zh-Hant-TW&amp;region=%E4%B8%AD%E5%B1%B1%E5%8D%80&amp;sn=TPE1128">bãi đỗ Wuchang có 32 chỗ</a> ngay tại giao lộ thứ năm và <a href="https://www.wcps.tp.edu.tw/">Trường tiểu học Wuchang ở số 16</a> bên kia đường. Nơi này khớp đồng thời với hai manh mối độc lập.</p>
+<h4 id="geo-4">4. Xác định phía đặt máy ảnh</h4>
+<figure id="hinh-4"><img alt="Bản đồ khu vực Wuchang, bãi xe ở góc trên bên trái ngã tư và trường tiểu học nằm phía dưới" src="hinh/03-ban-do.png" loading="lazy"><figcaption>Hình 4. Bản đồ <a href="https://maps.nlsc.gov.tw/S09SOA/pro/Wmts_ajax_main.jsp">NLSC Đài Loan, lớp EMAP</a>. Hướng bắc ở phía trên. Đường 五常街 chạy ngang và ngõ 民權東路三段39巷 chạy dọc.</figcaption></figure>
+<p>Trên bản đồ, tìm ký hiệu <strong>P</strong> màu xanh ở gần giữa hình. Ngay dưới chữ P là đường Wuchang. Đi dọc con đường này sang phải đến giao lộ đầu tiên, bạn sẽ thấy trường tiểu học <strong>五常國小</strong> ở góc dưới bên trái và trường trung học <strong>五常國中</strong> ở bên phải.</p>
+<figure id="hinh-5"><img alt="Ảnh hàng không thể hiện hai hàng ô tô ở góc tây bắc, một dãy mái nhà và sân thể thao phía đông" src="hinh/04-anh-hang-khong.png" loading="lazy"><figcaption>Hình 5. Ảnh hàng không <a href="https://maps.nlsc.gov.tw/S09SOA/pro/Wmts_ajax_main.jsp">NLSC Đài Loan, lớp PHOTO2</a>, ghi năm 2024. Hai hàng xe nằm phía trên bên trái tâm ảnh. Sát phía bắc bãi xe là dãy mái nhà dài.</figcaption></figure>
+<p>Hai hình cho biết nên thử đứng <strong>trên ngõ 39, ngay phía nam giao lộ, nhìn chếch về tây bắc</strong>. Từ hướng này, cổng trường nằm bên trái, bãi xe nằm bên kia đường và ngõ tiếp tục chạy về bên phải khung hình.</p>
+<p>Mình kiểm tra thêm bằng truy vấn <code>"五常街" "民權東路3段39巷" "五常國小"</code>. Trong báo cáo của thành phố, cột ngoài cùng bên phải chụp về phía trường. Chòi có mái cong xanh và cột biển cạnh gốc cây khớp với mép trái Hình 1.</p>
+<figure id="hinh-6"><img alt="Trang báo cáo giao thông Đài Bắc, cột cuối cho thấy cổng trường Wuchang và vạch ô vàng trước cổng" src="hinh/05-bao-cao-giao-thong.png" loading="lazy"><figcaption>Hình 6. <a href="https://pedestriansafety.gov.taipei/Files/Download?fileDir=Briefing&amp;fileName=41fa2e6c-9e64-4f6a-aae9-5bdf2761218e.pdf#page=59">Báo cáo giao thông Đài Bắc, trang PDF 59</a>, số in ở góc là 60. Xem hai ảnh ở cột cuối. Góc nhìn ở đây quay về phía cổng trường.</figcaption></figure>
+<h4 id="geo-5">5. Tìm đúng lần ghi hình trên Street View</h4>
+<ol>
+<li>Mở <a href="https://www.google.com/maps?q=25.064293,121.542560">vị trí đèn tín hiệu trên Google Maps</a>. Nếu muốn tìm bằng chữ, hãy dán <code>五常街與民權東路三段39巷口</code>.</li>
+<li>Kéo biểu tượng người màu vàng vào ngõ 39, cách giao lộ khoảng 8 m về phía nam. Xoay về hướng tây bắc, khoảng <strong>313°</strong>, cho đến khi thấy tòa nhà trắng ở bên trái bãi xe.</li>
+<li>Nếu Google hiển thị một đợt chụp khác, mở <strong>Xem các ngày khác</strong> (<em>See more dates</em>) và chọn <strong>tháng 1/2025</strong>. Bạn cũng có thể <a href="https://www.google.com/maps/@25.0642229,121.542541,4a,90y,313h,94t/data=!3m4!1e1!3m2!1sQ61O4kMTWjoD6GZeZwX5yw!2e0">mở thẳng ảnh toàn cảnh đã đối chiếu</a>.</li>
+</ol>
+<figure id="hinh-7"><img alt="Ảnh Street View tháng 1/2025 có biển 五常街, tòa nhà trắng, dãy nhà cũ, ô tô trắng và xe máy ở đúng vị trí" src="hinh/06-street-view.jpg" loading="lazy"><figcaption>Hình 7. © Google Street View, tháng 1/2025. Google hiển thị địa chỉ “7 Lane 39, Section 3, Minquan E Rd”. Trên cột đèn bên trái, biển xanh ghi 五常街 (Wu Chang St.).</figcaption></figure>
+<p><strong>Đối chiếu hai lượt.</strong> Trước tiên hãy so các công trình cố định với <a href="#hinh-1">Hình 1</a>. Tòa trắng có những thanh dọc, dãy nhà cũ có mái nghiêng và bãi xe có hàng rào thấp đều xuất hiện theo đúng thứ tự. Sau đó nhìn xuống mặt đường. Chiếc ô tô trắng nằm chéo trên vạch, người đi xe máy dừng ngay bên trái và chiếc taxi vàng khuất một phần sau cột đèn. Cả ba cùng khớp, đủ để xác định đúng ảnh toàn cảnh.</p>
+<div class="sheet"><table>
+<thead>
+<tr>
+<th>Tọa độ theo thứ tự vĩ độ, kinh độ</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>25.064293, 121.542560</code></td>
+<td>Điểm đèn tín hiệu trong <a href="https://data.taipei/dataset/detail?id=4a599738-6550-448a-9a78-03b26c67e249">dữ liệu thành phố</a>, dùng để tìm giao lộ.</td>
+</tr>
+<tr>
+<td><strong><code>25.0642229, 121.542541</code></strong></td>
+<td>Điểm đặt máy ảnh của Google, dùng để mở lại góc chụp.</td>
+</tr>
+</tbody></table></div>
+<p>Tháng 1/2025 là thời điểm <strong>Google ghi hình</strong>. File JPEG ban đầu không cho biết người dùng đã lưu ảnh vào ngày nào.</p>
+
+<h3 id="s4">Step 4: Đọc tên cửa hàng và xác minh đáp án</h3><p>Đối chiếu công trình, vạch vàng và xe trong ảnh chốt được giao lộ <strong>五常街 × 民權東路三段39巷</strong>. Điểm đèn tín hiệu <code>25.064293, 121.542560</code> là dữ liệu để lọc ứng viên; vị trí máy ảnh Street View là <code>25.0642229, 121.542541</code>. Mình không nhập hai tọa độ như thể chúng là một.</p><p>Biển xanh phía trước là biển bãi đỗ Wuchang; cửa hàng nằm phía <strong>sau</strong> mang biển hiệu <strong>BOSCH</strong>. Đó là chữ được hỏi, không phải nhãn cửa hàng dài hơn của dịch vụ bản đồ. Theo phản hồi lưu trong lời giải, câu thứ hai trả mảnh Flag 2. Mình ghép hai phần theo thứ tự, không cần phát lại yêu cầu kiểm tra.</p>
+<h4 id="flag2">Flag 2 · câu hỏi về biển hiệu phía sau biển xanh</h4><p>Mình trả lời <strong>BOSCH</strong>, dùng token của câu trước theo ghi chép giải bài. Phản hồi trả mảnh thứ hai:</p><pre><code>ch3m1st_l0c4t3d_72BqhhrIYFEtxSTl}</code></pre>
+<h3 id="s5">Step 5: Tài liệu đối chiếu và dữ liệu thực hành</h3><p>Bảy ảnh trong bài nằm tại <code>hinh/</code>. Bộ dữ liệu ngoại tuyến gồm <a href="thuc-hanh/tim_giao_lo.py" download>mã xếp hạng ứng viên</a>, <a href="thuc-hanh/areas.json" download>vùng bãi xe</a>, <a href="thuc-hanh/signals.csv" download>điểm đèn tín hiệu</a> và <a href="thuc-hanh/NGUON.md">nguồn, giấy phép</a>. Theo ghi chép, 166 cặp đi qua bộ lọc và giao lộ Wuchang xếp thứ năm; thứ tự có thể thay đổi khi dữ liệu được cập nhật. Mã không tự đọc biển hiệu, nên mình vẫn phải đối chiếu ảnh để trả lời BOSCH.</p>
+<h2 id="result">Flag hoàn chỉnh</h2><p>Mình nối Flag 1 và Flag 2 theo thứ tự, không thêm dấu phân cách hoặc dấu ngoặc mới:</p><div class="wu-flag"><span class="wu-flag-label">FLAG · AJCCBC</span><code>AJCCBC{0s1nt_tr4ck3r_ch3m1st_l0c4t3d_72BqhhrIYFEtxSTl}</code></div>
+</article><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../the-artifact/index.html">The Artifact →</a></footer></main></body></html>

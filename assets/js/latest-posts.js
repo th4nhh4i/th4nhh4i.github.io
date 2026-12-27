@@ -1,12 +1,13 @@
-/* Thẻ trượt 6 bài viết mới nhất trên trang chủ.
-   Đọc thẳng blog.html nên tự cập nhật khi thêm bài; lỗi mạng/file:// thì giữ nguyên thẻ tĩnh. */
+/* Trang chủ dùng chung danh sách bài viết từ blog.html cho mục gần đây và thẻ trượt. */
 (() => {
   'use strict';
 
   const card = document.querySelector('[data-post-carousel]');
-  if (!card || !window.fetch || !window.DOMParser) return;
+  const journal = document.querySelector('#journal .journal-list');
+  if ((!card && !journal) || !window.fetch || !window.DOMParser) return;
 
-  const COUNT = 6;
+  const JOURNAL_COUNT = 4;
+  const CAROUSEL_COUNT = 6;
   const INTERVAL = 5500;
   const blogURL = new URL('blog.html', location.href);
   const motionOff = () => document.documentElement.classList.contains('motion-reduced');
@@ -38,8 +39,30 @@
       };
     })
     .filter(Boolean)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, COUNT);
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  const postLink = (post, className) => {
+    const link = el('a', className);
+    link.href = post.href;
+    if (post.external) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    return link;
+  };
+
+  const buildJournal = posts => {
+    const entries = posts.map(post => {
+      const link = postLink(post, 'journal-entry');
+      const date = el('time', null, formatDate(post.date));
+      date.dateTime = post.date;
+      const arrow = el('span', 'journal-arrow', '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(el('span', 'journal-type', post.category), el('strong', null, post.title), date, arrow);
+      return link;
+    });
+    journal.replaceChildren(...entries);
+  };
 
   // Bìa trong blog là <a>; đổi sang <div> vì cả slide đã là một liên kết (không lồng <a>).
   const buildCover = source => {
@@ -64,12 +87,7 @@
       slide.setAttribute('aria-roledescription', 'slide');
       slide.setAttribute('aria-label', `${i + 1} / ${posts.length}`);
 
-      const link = el('a', 'post-slide-link');
-      link.href = post.href;
-      if (post.external) {
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-      }
+      const link = postLink(post, 'post-slide-link');
 
       const art = el('div', 'post-slide-art');
       const topline = el('div', 'art-topline mono');
@@ -186,11 +204,12 @@
     }, true);
   };
 
-  fetch(blogURL, { credentials: 'same-origin' })
+  fetch(blogURL, { credentials: 'same-origin', cache: 'no-cache' })
     .then(response => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))))
     .then(html => {
       const posts = readPosts(new DOMParser().parseFromString(html, 'text/html'));
-      if (posts.length >= 2) build(posts);
+      if (journal && posts.length) buildJournal(posts.slice(0, JOURNAL_COUNT));
+      if (card && posts.length >= 2) build(posts.slice(0, CAROUSEL_COUNT));
     })
     .catch(() => { /* Giữ nguyên thẻ tĩnh. */ });
 })();

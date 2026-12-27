@@ -1,0 +1,22 @@
+.journey-map {
+  display: block;
+  width: 100%;
+  height: clamp(600px, 83svh, 940px);
+  border: 1px solid #305073;
+  border-radius: 20px;
+  background: #050e20;
+  box-shadow: 0 20px 56px #01051036;
+}
+@media (max-width: 600px) { .journey-map { border-radius: 14px; } }
+#resume .section-heading { margin-bottom: 24px; }
+#resume .section-heading .eyebrow { font-size: clamp(15px, 1.45vw, 20px); }
+#resume .journey-log { margin-top:18px; border-top:0 }
+#resume .journey-log summary { font-size:14px; padding:12px 0 18px }
+#journey-list { list-style:decimal-leading-zero; padding-left:32px; margin:0 0 20px }
+#journey-list li { padding:18px 0 18px 12px; border-top:1px solid var(--line); font:11px monospace; color:var(--muted) }
+#journey-list .node-date,#journey-list li::marker { color:var(--cyan,#7ee7ff) }
+#journey-list h3 { margin:6px 0; font:600 17px/1.4 "Plus Jakarta Sans",sans-serif; color:var(--text,#eee) }
+#journey-list p { font:14px/1.65 "Plus Jakarta Sans",sans-serif; max-width:80ch }
+
+#journey-list li[data-highlight] h3::before { content:"★ ";color:#ffc45b }
+#journey-list li[data-highlight]::marker { color:#ffc45b }

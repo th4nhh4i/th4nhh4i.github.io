@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050d1c">
+  <title>Cyber Roadmap V2 · th4nhh4i</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/roadmap-v2.css?embed=11">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html?skipIntro#home" aria-label="th4nhh4i · Trang chủ"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0V32 M0 16H32 M5 5L27 27 M5 27L27 5"/></svg>th4nhh4i<span>.</span></a>
+    <span class="edition">CYBER ROADMAP <b>V2</b></span>
+    <nav>
+      <button id="places" aria-haspopup="dialog" title="Địa danh Sài Gòn" aria-label="Địa danh Sài Gòn"><i data-icon="map"></i><span>Địa danh</span></button>
+      <button id="list" aria-haspopup="dialog" title="Danh sách cột mốc" aria-label="Danh sách cột mốc"><i data-icon="list"></i><span>Cột mốc</span></button>
+      <button id="motion" aria-label="Hiệu ứng động" aria-pressed="true" title="Hiệu ứng động"><i data-icon="pulse"></i></button>
+      <button id="full" aria-label="Toàn màn hình" title="Toàn màn hình"><i data-icon="full"></i></button>
+      <a class="back" href="index.html?skipIntro#resume" title="Về trang chủ" aria-label="Về trang chủ"><i data-icon="back"></i><span>Trang chủ</span></a>
+    </nav>
+  </header>
+  <main>
+    <section id="view" aria-label="Bản đồ hành trình 3D" tabindex="0">
+      <canvas id="world"></canvas><div class="shade"></div><canvas id="fx"></canvas>
+      <div id="pins"></div>
+    </section>
+    <div class="headline">
+      <div class="eyebrow"><span></span> SÀI GÒN &nbsp;/&nbsp; 10°49′ N &nbsp; 106°40′ E</div>
+      <h1>Cyber <em>Journey</em></h1>
+      <div id="stats" aria-live="polite">Đang tải bản đồ…</div>
+    </div>
+    <aside id="details" hidden aria-label="Chi tiết cột mốc">
+      <div class="row"><span id="meta"></span><button id="close" aria-label="Đóng"><i data-icon="close"></i></button></div>
+      <a id="photo" target="_blank" rel="noopener" hidden><img alt=""></a>
+      <time></time><h2></h2><p></p>
+      <a id="article" target="_blank" rel="noopener" hidden>Đọc write-up ↗</a>
+      <div class="row steps">
+        <button id="prev" aria-label="Mốc trước"><i data-icon="back"></i>Trước</button>
+        <span id="count"></span>
+        <button id="next" aria-label="Mốc tiếp theo">Tiếp<i data-icon="forward"></i></button>
+      </div>
+    </aside>
+    <div id="tools">
+      <button id="reset" aria-label="Về toàn cảnh" title="Về toàn cảnh"><i data-icon="compass"></i></button>
+      <div><button id="plus" aria-label="Phóng to"><i data-icon="plus"></i></button><button id="minus" aria-label="Thu nhỏ"><i data-icon="minus"></i></button></div>
+    </div>
+    <footer>
+      <div id="sights" hidden>
+        <button id="placePrev" aria-label="Địa danh trước"><i data-icon="back"></i></button>
+        <button id="placeName" title="Danh sách địa danh" aria-live="polite"></button>
+        <button id="placeNext" aria-label="Địa danh tiếp theo"><i data-icon="forward"></i></button>
+        <button id="exitPlaces" aria-label="Về toàn cảnh hành trình"><i data-icon="close"></i></button>
+      </div>
+      <div class="dock">
+        <button id="play"><i data-icon="play"></i><span>Phát hành trình</span></button>
+        <div id="years" role="group" aria-label="Lọc theo năm"></div>
+      </div>
+      <small>Kéo để di chuyển &nbsp; · &nbsp; Cuộn để thu phóng &nbsp; · &nbsp; Shift + kéo để xoay</small>
+    </footer>
+    <div id="notice" role="status" hidden></div>
+    <dialog aria-label="Danh sách cột mốc">
+      <div class="row"><h2>Cột mốc hành trình</h2><button id="dismiss" aria-label="Đóng danh sách"><i data-icon="close"></i></button></div>
+      <input type="search" placeholder="Tìm theo tên hoặc năm…" aria-label="Tìm cột mốc">
+      <div id="results"></div>
+    </dialog>
+  </main>
+  <script type="module" src="src/roadmap-v2.js?embed=14"></script>
+</body>
+</html>

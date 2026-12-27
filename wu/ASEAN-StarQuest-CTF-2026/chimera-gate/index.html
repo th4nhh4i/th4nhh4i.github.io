@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Một ảnh thẻ nhân viên mở bình thường nhưng phần PNG chỉ chiếm 43.619 trong 190.066 byte.">
+  <title>Chimera Gate · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">STARQUEST 2026 · FILE FORENSICS</div><h1>Chimera Gate</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>07 / 14</span></div></header>
+<p class="wu-intro">Trên thẻ có mã nhân viên, mã vạch và cả một trường biometric hash. Trước khi phân tích chúng, mình muốn biết trình xem ảnh đã thực sự đọc hết file chưa.</p><nav class="wu-toc"><ul><li><a href="#s1">Xác định byte cuối của ảnh</a></li><li><a href="#s2">Kiểm tra danh mục ZIP</a></li><li><a href="#s3">Tách phần đuôi và đọc báo cáo</a></li><li><a href="#result">Flag</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Xác định byte cuối của ảnh</h2>
+<p>Trong PNG, mỗi chunk có bốn byte độ dài, bốn byte tên, phần dữ liệu và bốn byte CRC. Chunk <code>IEND</code> không có dữ liệu. Mình đi theo độ dài của từng chunk từ sau chữ ký PNG thay vì tìm chữ IEND ở một vị trí bất kỳ trong dữ liệu nén.</p>
+<p>Điểm ngay sau CRC cuối là <code>0xaa63</code>, tức 43.619 byte tính từ đầu file. Trong khi đó, ảnh thẻ dài 190.066 byte. Phần dư 146.447 byte bắt đầu bằng <code>50 4b 03 04</code>, trùng chữ ký local file header của ZIP.</p>
+<h2 id="s2">2. Kiểm tra danh mục ZIP</h2>
+<p>Mình chỉ đọc phần dư trong bộ nhớ. ZIP có ba thành viên: <code>exfil_report.txt</code> (2.308 byte), <code>weights_manifest.json</code> (673 byte) và <code>model_weights_slice.bin</code> (144.384 byte). Cả ba đều vượt qua kiểm tra CRC của kho.</p>
+<figure><a href="evidence.png"><img src="evidence.png" alt="Ảnh chụp khi kiểm chứng lại: điểm kết thúc PNG và ba thành viên ZIP sau IEND."></a><figcaption>Ảnh chụp khi kiểm chứng lại: điểm kết thúc PNG và ba thành viên ZIP sau IEND.</figcaption></figure><p>Tệp lớn nhất dễ thu hút sự chú ý, nhưng mình ưu tiên đọc báo cáo văn bản trước. Trong đó đã có đúng một chuỗi theo định dạng AJCCBC. Không cần nạp mô hình hoặc thực thi dữ liệu nhị phân.</p>
+<h2 id="s3">3. Tách phần đuôi và đọc báo cáo</h2>
+<pre><code>from pathlib import Path
+from zipfile import ZipFile
+from io import BytesIO
+import re, zlib
+b = Path(&#x27;badge_verification.png&#x27;).read_bytes()
+assert b[:8].hex() == &#x27;89504e470d0a1a0a&#x27;
+i = 8
+while i + 12 &lt;= len(b):
+    n = int.from_bytes(b[i:i+4], &#x27;big&#x27;)
+    tag = b[i+4:i+8]
+    end = i + 12 + n
+    assert end &lt;= len(b)
+    assert zlib.crc32(b[i+4:end-4]) == int.from_bytes(b[end-4:end], &#x27;big&#x27;)
+    i = end
+    if tag == b&#x27;IEND&#x27;: break
+assert b[i:i+4] == b&#x27;PK\x03\x04&#x27;
+with ZipFile(BytesIO(b[i:])) as z:
+    assert z.testzip() is None
+    report = z.read(&#x27;exfil_report.txt&#x27;)
+    flag, = re.findall(rb&#x27;AJCCBC\{[^}\r\n]+\}&#x27;, report)
+    print(flag.decode())</code></pre><p>Nếu dùng trình chỉnh sửa để lưu lại ảnh trước khi phân tích, phần sau IEND có thể biến mất. Mình giữ nguyên file ban đầu và đọc theo offset để tránh mất dấu vết này.</p>
+<p><code>badge_verification.png · 190,066 byte · SHA-256: 3913efc5e6f104085115bb4691e3f42df7fcfff873ab3098acc5f1a520f147e6</code></p></article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">FLAG</span><code>AJCCBC{p0lygl0t_tr41l3r-331c8cea864a8b3fd46202c4b4137a15}</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../covert-pixel-dispatcher/index.html">Covert Pixel Dispatcher →</a></footer></main></body></html>

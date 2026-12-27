@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Tách chữ trắng khỏi nền chấm màu bằng phép so sánh hai kênh G và R.">
+  <title>Green vs Red · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">WARM UP · IMAGE FORENSICS</div><h1>Green vs Red</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>14 / 14</span></div></header>
+<p class="wu-intro">Ảnh có rất nhiều chấm màu gần giống nhau. Thay vì tìm chữ trong từng kênh riêng lẻ, mình thử đặt một câu hỏi cho mỗi pixel: màu xanh lá có lớn hơn màu đỏ không?</p><nav class="wu-toc"><ul><li><a href="#s1">Giữ lại chiều của phép trừ</a></li><li><a href="#s2">Đưa chênh lệch nhỏ lên toàn thang sáng</a></li><li><a href="#result">Flag đọc từ ảnh</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Giữ lại chiều của phép trừ</h2>
+<figure><a href="input.png"><img src="input.png" alt="Ảnh gốc 1.800 × 500 pixel. Các chấm màu che gần hết đường nét của chữ."></a><figcaption>Ảnh gốc 1.800 × 500 pixel. Các chấm màu che gần hết đường nét của chữ.</figcaption></figure><p>Gợi ý nằm ngay trong tên bài. Mình lấy G trừ R, giữ giá trị dương và đưa các giá trị âm về 0. Nếu dùng trị tuyệt đối, cả những chấm có R lớn hơn G cũng được giữ lại. Nếu trừ trực tiếp trên mảng uint8, số âm có thể quay vòng thành giá trị lớn.</p>
+<h2 id="s2">2. Đưa chênh lệch nhỏ lên toàn thang sáng</h2>
+<p>Sau phép trừ, giá trị lớn nhất chỉ là 8 trên thang 255. Mở ảnh hiệu trực tiếp sẽ gần như chỉ thấy màu đen. Các mức dương quan sát được là 3 đến 8, nên chỉ cần đặt mọi pixel dương thành trắng.</p>
+<pre><code>from PIL import Image, ImageChops
+im = Image.open(&#x27;color_blind_hard_fixed.png&#x27;).convert(&#x27;RGB&#x27;)
+r, g, _ = im.split()
+diff = ImageChops.subtract(g, r)
+print(diff.getextrema())  # (0, 8)
+mask = diff.point(lambda v: 255 if v &gt; 0 else 0)
+mask.save(&#x27;mask.png&#x27;)</code></pre><figure><a href="mask.png"><img src="mask.png" alt="Kết quả G > R. Nhấn vào ảnh để xem các nét chữ ở kích thước gốc."></a><figcaption>Kết quả G > R. Nhấn vào ảnh để xem các nét chữ ở kích thước gốc.</figcaption></figure><p>Mặt nạ dựng lại khớp từng pixel với ảnh đã lưu khi giải. Dòng chữ sử dụng cả số và chữ cái; mình giữ nguyên cách đọc trên ảnh thay vì tự đổi thành một câu tiếng Anh chuẩn.</p>
+<p><code>color_blind_hard_fixed.png · 658,122 byte · SHA-256: 5cdc69caefabbc3690b78e42ba3d7e27320c1da8e9c78e34be5edf9bac611ded</code></p></article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">FLAG ĐỌC TỪ ẢNH</span><code>flag{RGB_1s_N0t_Enough}</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a></footer></main></body></html>

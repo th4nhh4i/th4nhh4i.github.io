@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="13 bài chính và 2 bài Warm Up, từ Registry, NTFS và DNS đến âm thanh, mật mã, Android và SQL Server. Các ảnh chụp cửa sổ phân tích được thực hiện khi kiểm chứng lại dữ liệu sau giải.">
+  <title>ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0;color-scheme:dark; }
+    * { box-sizing:border-box; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.7 'Plus Jakarta Sans',system-ui,sans-serif; }
+    .shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 100px; }
+    .back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .back:hover { color:var(--lime); }
+    .banner { display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px; }
+    header { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .eyebrow { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 11px;font-size:clamp(30px,4vw,46px);line-height:1.17;letter-spacing:-.04em; }
+    .intro { max-width:640px;margin:0;color:var(--muted);font-size:13px; }
+    .writeup-highlight { margin:28px 0 0;padding:22px 26px;border:1px solid #4d93ff88;border-left:4px solid var(--purple);border-radius:14px;background:linear-gradient(115deg,#172b50 0%,var(--panel) 72%);box-shadow:0 10px 32px #0003; }
+    .writeup-highlight p { margin:0;font-size:clamp(17px,2.3vw,22px);font-weight:600;line-height:1.5; }
+    .writeup-highlight strong { color:var(--lime); }
+    .list-head { display:flex;justify-content:space-between;align-items:center;gap:12px;margin:36px 0 16px; }
+    h2 { margin:0;font-size:16px;font-weight:600; }
+    .count { color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.08em; }
+    .toc-list { list-style:none;margin:0;padding:0; }
+    .entry { border:1px solid var(--line);border-radius:13px;background:var(--panel);transition:border-color .2s,transform .2s; }
+    .entry:hover,.entry:focus-within { border-color:var(--purple);transform:translateY(-2px); }
+    .entry a { display:grid;grid-template-columns:64px minmax(0,1fr) 20px;align-items:center;gap:18px;padding:20px 23px;color:inherit;text-decoration:none; }
+    .entry-no { display:grid;place-items:center;width:54px;height:54px;border:1px solid var(--purple);border-radius:11px;color:var(--purple);font:700 13px 'DM Mono',monospace; }
+    .entry-label { display:block;margin-bottom:5px;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.09em; }
+    .entry-title { display:block;font-size:18px;font-weight:650;line-height:1.35; }
+    .entry-desc { display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.6; }
+    .entry-arrow { align-self:center;color:var(--lime);font-size:24px; }
+    @media(max-width:600px) { .shell { width:calc(100% - 32px);padding-top:24px; } .entry a { grid-template-columns:42px minmax(0,1fr) 15px;gap:10px;padding:16px; } .entry-no { width:40px;height:40px;font-size:11px; } .entry-title { font-size:15px; } .entry-desc { font-size:11px; } .banner { height:auto; } }
+    @media(prefers-reduced-motion:reduce) { .entry { transition:none; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}
+.score-grid,.gallery{display:grid;gap:14px;margin:22px 0;grid-template-columns:repeat(2,minmax(0,1fr))}.score-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.score-grid div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 17px;font-size:12px;color:var(--muted)}.score-grid strong{display:block;font:500 clamp(21px,3vw,29px) 'DM Mono',monospace;color:var(--lime)}.gallery figure{margin:0}.gallery a{display:grid;align-items:center;background:#060d19;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1.25;cursor:zoom-in}.gallery a:hover{border-color:var(--purple)}.gallery img{width:100%;height:auto;display:block}.gallery figcaption{color:var(--muted);margin:8px 2px;font-size:12px}@media(max-width:620px){.score-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery{grid-template-columns:1fr}.gallery a{aspect-ratio:auto}}
+</style>
+</head>
+<body>
+<main class="shell"><a class="back" href="../../blog.html?type=writeup#journal-library">← FIELD NOTES</a><img class="banner" src="image.png" width="940" height="529" alt="Poster ASEAN StarQuest CTF 2026"><header><div class="eyebrow">CTF WRITEUPS · TH4NHH4I</div><h1>ASEAN StarQuest CTF 2026</h1><p class="intro">Mình thi với tài khoản <strong>le.h</strong> · ĐH Gia Định · Việt Nam. Ở thời điểm chụp bảng xếp hạng, mình đứng thứ 40 với 5.000 điểm và 25 bài giải đúng.</p>
+<div class="score-grid" aria-label="Kết quả thi"><div><strong>40</strong>Hạng</div><div><strong>5.000</strong>Điểm</div><div><strong>25</strong>Bài đã giải</div><div><strong>78,12%</strong>Lượt nộp đúng</div></div>
+<div class="gallery">
+<figure><a href="profile.png" target="_blank" rel="noopener"><img src="profile.png" width="1212" height="736" alt="Hồ sơ le.h, ĐH Gia Định: 25 lượt đúng và 7 lượt sai, phân bố theo nhóm thử thách"></a><figcaption>01 · Hồ sơ thi và phân bố 25 bài giải theo chủ đề.</figcaption></figure>
+<figure><a href="scoreboard.png" target="_blank" rel="noopener"><img src="scoreboard.png" width="1138" height="906" alt="Bảng xếp hạng ASEAN StarQuest CTF: le.h ở vị trí 40, đạt 5.000 điểm"></a><figcaption>02 · Bảng xếp hạng từ vị trí 31 đến 45. Tài khoản le.h ở dòng 40.</figcaption></figure>
+</div><aside class="writeup-highlight" aria-label="Vì sao mình viết các bài này"><p>Đây là <strong>một số thử thách mình thấy ấn tượng</strong> nên mình viết lại writeup để lưu cách giải.</p></aside></header><section><div class="list-head"><h2>Forensics</h2><span class="count">03 BÀI VIẾT</span></div><ol class="toc-list">
+<li class="entry"><a href="chronos-anomaly/index.html"><span class="entry-no">01</span><span><span class="entry-label">WINDOWS FORENSICS</span><span class="entry-title">Chronos Anomaly</span><span class="entry-desc">Dựng lại thời điểm ghi dữ liệu từ $LogFile và tìm luồng NTFS ẩn trong một tệp chẩn đoán.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="sticky-fingers/index.html"><span class="entry-no">02</span><span><span class="entry-label">WINDOWS FORENSICS</span><span class="entry-title">Sticky Fingers</span><span class="entry-desc">Từ ký tự ổ E: đến thư mục TOKEN- trong ShellBag. Vì sao hai chuỗi giống nhau chỉ là một bằng chứng?</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="echoes-of-exfiltration/index.html"><span class="entry-no">03</span><span><span class="entry-label">NETWORK FORENSICS</span><span class="entry-title">Echoes of Exfiltration</span><span class="entry-desc">Tách 27 mảnh dữ liệu DNS khỏi 5.544 truy vấn và kiểm tra báo cáo bên trong kho TAR.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section><section><div class="list-head"><h2>Android & Web</h2><span class="count">02 BÀI VIẾT</span></div><ol class="toc-list">
+<li class="entry"><a href="stealth-drm-guard/index.html"><span class="entry-no">04</span><span><span class="entry-label">ANDROID · REVERSE</span><span class="entry-title">Stealth DRM Guard</span><span class="entry-desc">Đối chiếu ba bản kết quả của APK Android để xác định đúng 59 byte chứa flag.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="novacorp-linked-pivot/index.html"><span class="entry-no">05</span><span><span class="entry-label">WEB · SQL SERVER</span><span class="entry-title">NovaCorp Linked Pivot</span><span class="entry-desc">Lần theo quyền của dịch vụ đồng bộ kho qua hai SQL Server và xác định chỗ cần thu hồi quyền.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section><section><div class="list-head"><h2>Forensics · Mạng, ảnh và âm thanh</h2><span class="count">04 BÀI VIẾT</span></div><ol class="toc-list">
+<li class="entry"><a href="beacon-in-the-dark/index.html"><span class="entry-no">06</span><span><span class="entry-label">NETWORK FORENSICS</span><span class="entry-title">Beacon in the Dark</span><span class="entry-desc">Vì sao frame 280 phải đứng sau frame 946? Ghép lại 53 mảnh BMSP để đọc tài liệu vận hành.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="chimera-gate/index.html"><span class="entry-no">07</span><span><span class="entry-label">FILE FORENSICS</span><span class="entry-title">Chimera Gate</span><span class="entry-desc">Một ảnh thẻ nhân viên mở bình thường nhưng phần PNG chỉ chiếm 43.619 trong 190.066 byte.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="covert-pixel-dispatcher/index.html"><span class="entry-no">08</span><span><span class="entry-label">IMAGE FORENSICS</span><span class="entry-title">Covert Pixel Dispatcher</span><span class="entry-desc">Khôi phục JSON từ ảnh đại diện 300 × 300 bằng thứ tự pixel và kênh màu ghi trong báo cáo sự cố.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="silent-resonance/index.html"><span class="entry-no">09</span><span><span class="entry-label">AUDIO FORENSICS</span><span class="entry-title">Silent Resonance</span><span class="entry-desc">Đọc 1.104 bit ở hai tần số 19 và 20 kHz, kiểm tra đồng bộ bằng AA 55 và độ dài khung.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section><section><div class="list-head"><h2>Crypto & Android · Ghi chú từ bài giải</h2><span class="count">03 BÀI VIẾT</span></div><ol class="toc-list">
+<li class="entry"><a href="dispatch-service/index.html"><span class="entry-no">10</span><span><span class="entry-label">CRYPTO · GHI CHÚ PHÒNG THỦ</span><span class="entry-title">Dispatch Service</span><span class="entry-desc">Hai ticket của dịch vụ điều phối: phân biệt dữ liệu đọc được, dữ liệu đã xác thực và quyền truy cập vault.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="echo-kem/index.html"><span class="entry-no">11</span><span><span class="entry-label">CRYPTO · GHI CHÚ PHÒNG THỦ</span><span class="entry-title">Echo KEM</span><span class="entry-desc">Đọc đúng vai trò của bản ghi trao đổi khóa, dữ liệu AES-CTR và thông điệp telemetry.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="rogue-mdm-core/index.html"><span class="entry-no">12</span><span><span class="entry-label">ANDROID · JNI</span><span class="entry-title">Rogue MDM Core</span><span class="entry-desc">Đối chiếu APK với bản phân tích x86-64, lần từ verifyEnrollment trong DEX đến hai thư viện native.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section><section><div class="list-head"><h2>OSINT · Xác định giao lộ</h2><span class="count">01 BÀI VIẾT</span></div><ol class="toc-list"><li class="entry"><a href="the-chemistry-teacher/index.html"><span class="entry-no">15</span><span><span class="entry-label">OSINT · GEOLOCATION</span><span class="entry-title">The Chemistry Teacher</span><span class="entry-desc">Từ Ortity và Oliang đến giao lộ Wuchang: đối chiếu bảy ảnh để đọc biển hiệu BOSCH.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section><section><div class="list-head"><h2>Warm Up</h2><span class="count">02 BÀI VIẾT</span></div><p class="intro" style="margin-bottom:16px">Mình khởi động với hai bài Forensics: The Artifact và Green vs Red.</p><ol class="toc-list">
+<li class="entry"><a href="the-artifact/index.html"><span class="entry-no">13</span><span><span class="entry-label">NETWORK FORENSICS</span><span class="entry-title">The Artifact</span><span class="entry-desc">Đọc phần dư sau marker kết thúc JPEG ở frame 488 của bản ghi TCP.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+<li class="entry"><a href="green-vs-red/index.html"><span class="entry-no">14</span><span><span class="entry-label">IMAGE FORENSICS</span><span class="entry-title">Green vs Red</span><span class="entry-desc">Tách chữ trắng khỏi nền chấm màu bằng phép so sánh hai kênh G và R.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section></main></body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Tách 27 mảnh dữ liệu DNS khỏi 5.544 truy vấn và kiểm tra báo cáo bên trong kho TAR.">
+  <title>Echoes of Exfiltration · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">STARQUEST 2026 · NETWORK FORENSICS</div><h1>Echoes of Exfiltration</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>03 / 14</span></div></header>
+<p class="wu-intro">Gói đầu tiên sau tín hiệu đồng bộ mang số 000e, không phải 0000. Chi tiết nhỏ này giải thích vì sao nối các truy vấn theo thời gian bắt gói sẽ làm sai thứ tự dữ liệu.</p><nav class="wu-toc"><ul><li><a href="#s1">Khoanh vùng phiên a7f2</a></li><li><a href="#s2">Kiểm tra mảnh thiếu và mảnh lặp</a></li><li><a href="#s3">Xác nhận đúng tài liệu</a></li><li><a href="#result">Flag</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Khoanh vùng phiên a7f2</h2>
+<p>Mình mở <code>capture.pcap</code> trong Wireshark và chỉ giữ chiều truy vấn. Nếu tính cả phản hồi, phần Question được lặp lại sẽ khiến cùng một mảnh bị đếm hai lần.</p>
+<pre><code>dns.flags.response == 0 &amp;&amp; dns.qry.name contains &quot;a7f2.&quot;</code></pre><p>Trong 5.544 truy vấn, có 34 tên bắt đầu bằng nhãn <code>a7f2</code>. Frame 1005 là <code>syn</code>; ở frame 1151 và 1349, nhãn thứ hai lần lượt là <code>000e</code> và <code>000f</code>. Mình tách nhãn phiên, số thứ tự, dữ liệu và tag trước khi xử lý phần hậu tố chung.</p>
+<h2 id="s2">2. Kiểm tra mảnh thiếu và mảnh lặp</h2>
+<p>Mình xuất trường dns.qry.name của các truy vấn đã lọc, mỗi tên một dòng vào <code>names.txt</code>. Với cùng số thứ tự, mình so nội dung trước khi bỏ bản lặp. Nếu hai giá trị khác nhau, phải quay lại kiểm tra frame thay vì âm thầm ghi đè.</p>
+<pre><code>from pathlib import Path
+import base64
+parts = {}
+for name in Path(&#x27;names.txt&#x27;).read_text().splitlines():
+    sid, seq, data, tag, *suffix = name.rstrip(&#x27;.&#x27;).split(&#x27;.&#x27;)
+    if sid != &#x27;a7f2&#x27; or seq == &#x27;syn&#x27;: continue
+    i = int(seq, 16)
+    assert parts.setdefault(i, data) == data
+assert sorted(parts) == list(range(27))
+blocks = [base64.b32decode(s.upper() + &#x27;=&#x27; * (-len(s) % 8))
+          for s in (parts[i] for i in sorted(parts))]
+print(len(blocks), sum(map(len, blocks)))  # 27 532</code></pre><figure><a href="evidence.png"><img src="evidence.png" alt="Ảnh chụp khi kiểm chứng lại: số frame đầu phiên, dải chỉ số và kết quả đối chiếu báo cáo."></a><figcaption>Ảnh chụp khi kiểm chứng lại: số frame đầu phiên, dải chỉ số và kết quả đối chiếu báo cáo.</figcaption></figure><p>Dải <code>0000…001a</code> có đủ 27 chỉ số. Sau Base32 thu được 532 byte. Đây vẫn là dữ liệu trung gian, chưa phải file TAR.</p>
+<h2 id="s3">3. Xác nhận đúng tài liệu</h2>
+<p>Ở bước kiểm chứng mình dùng bản <code>recovered.tar</code> đã khôi phục trong lúc giải. Kho dài 10.240 byte, chỉ có một thành viên là <code>confidential_report.txt</code>. Mình đọc trực tiếp thành viên này thay vì giải nén cả kho ra đĩa.</p>
+<pre><code>import tarfile, hashlib
+from pathlib import Path
+p = Path(&#x27;recovered.tar&#x27;)
+assert hashlib.sha256(p.read_bytes()).hexdigest() == &#x27;9ce8040838e72b2b9d1a7345fdaae6cdb1724165ce3b3e1e3098536bf2ce3a19&#x27;
+with tarfile.open(p) as tf:
+    assert tf.getnames() == [&#x27;confidential_report.txt&#x27;]
+    lines = tf.extractfile(tf.getmembers()[0]).read().decode().splitlines()
+print(next(line for line in lines if line.startswith(&#x27;FLAG:&#x27;)))</code></pre><p>Dòng 7 là checksum firmware. Dòng 10, ngay dưới tiêu đề Security Override &amp; Recovery Token, mới chứa flag. Bản văn bản rời và bản trong TAR khác cách xuống dòng nhưng nội dung từng dòng trùng nhau.</p>
+<p><code>capture.pcap · 1,366,255 byte · SHA-256: 179ef0e90df0a7cfe6c1801589b0ae7e94647a624d0357a6ed1b72613d7d69e1</code></p></article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">FLAG</span><code>AJCCBC{dns_subd0m41n_c0v3rt_3xf1l-f346038e59d23622173734bc6312b5f9}</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../stealth-drm-guard/index.html">Stealth DRM Guard →</a></footer></main></body></html>

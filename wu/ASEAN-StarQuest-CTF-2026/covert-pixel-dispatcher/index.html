@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Khôi phục JSON từ ảnh đại diện 300 × 300 bằng thứ tự pixel và kênh màu ghi trong báo cáo sự cố.">
+  <title>Covert Pixel Dispatcher · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">STARQUEST 2026 · IMAGE FORENSICS</div><h1>Covert Pixel Dispatcher</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>08 / 14</span></div></header>
+<p class="wu-intro">Bài này có hai thứ tự cần phân biệt: thứ tự duyệt điểm ảnh và thứ tự các bit trong một byte. Chỉ cần sai một trong hai, bốn byte đầu sẽ báo một kích thước vô lý.</p><nav class="wu-toc"><ul><li><a href="#s1">Đọc đúng 13 byte IHDR</a></li><li><a href="#s2">Dùng độ dài để kiểm tra thứ tự bit</a></li><li><a href="#s3">Đọc trường operator_flag</a></li><li><a href="#result">Flag</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Đọc đúng 13 byte IHDR</h2>
+<p>Báo cáo <code>incident_intel.txt</code> mô tả cách đọc dữ liệu từ <code>profile_avatar.png</code>. Mình dùng 13 byte dữ liệu IHDR ở khoảng <code>[16:29]</code>. Không đưa tên chunk vào phép tính và cũng không lấy giá trị CRC được lưu sẵn trong PNG, vì CRC chuẩn PNG tính trên cả tên lẫn dữ liệu.</p>
+<p>Kết quả CRC32 là <code>0xd7fb37af</code>. Khởi tạo danh sách theo từng hàng, tức y ở vòng ngoài và x ở vòng trong. Sau khi xáo trộn bằng Random của Python, ba tọa độ đầu phải là <code>(30, 240)</code>, <code>(105, 219)</code> và <code>(236, 198)</code>.</p>
+<h2 id="s2">2. Dùng độ dài để kiểm tra thứ tự bit</h2>
+<p>Với mỗi tọa độ, <code>(x + y) % 3</code> chọn kênh R, G hoặc B. Mỗi pixel chỉ đóng góp bit thấp nhất của một kênh. 90.000 pixel tương ứng tối đa 11.250 byte, bao gồm cả header.</p>
+<p>Đọc bit cao trước cho bốn byte đầu <code>00 00 02 26</code>, tức 550 byte. Hai byte tiếp theo là <code>78 da</code>, phù hợp với zlib. Mình chỉ lấy đúng 550 byte sau header; phần còn lại của ảnh không thuộc bản tin.</p>
+<figure><a href="evidence.png"><img src="evidence.png" alt="Ảnh chụp khi kiểm chứng lại: ba tọa độ đầu, header độ dài và kích thước JSON sau giải nén."></a><figcaption>Ảnh chụp khi kiểm chứng lại: ba tọa độ đầu, header độ dài và kích thước JSON sau giải nén.</figcaption></figure><h2 id="s3">3. Đọc trường operator_flag</h2>
+<pre><code>from PIL import Image
+from pathlib import Path
+import random, zlib, json
+p = Path(&#x27;profile_avatar.png&#x27;)
+b = p.read_bytes()
+assert b[12:16] == b&#x27;IHDR&#x27; and int.from_bytes(b[8:12], &#x27;big&#x27;) == 13
+seed = zlib.crc32(b[16:29])
+im = Image.open(p).convert(&#x27;RGB&#x27;)
+xy = [(x,y) for y in range(im.height) for x in range(im.width)]
+random.Random(seed).shuffle(xy)
+bits = [im.getpixel((x,y))[(x+y)%3] &amp; 1 for x,y in xy]
+raw = bytes(sum(bit &lt;&lt; (7-j) for j,bit in enumerate(bits[i:i+8]))
+            for i in range(0, len(bits)-7, 8))
+n = int.from_bytes(raw[:4], &#x27;big&#x27;)
+assert n == 550 and n &lt;= len(raw)-4
+text = zlib.decompress(raw[4:4+n])
+assert len(text) == 851
+print(json.loads(text)[&#x27;operator_flag&#x27;])</code></pre><p>Kết quả giải nén dài 851 byte và phân tích được thành JSON. Mình chỉ đọc trường <code>operator_flag</code>, không thực thi hay gửi đi bất kỳ nội dung nào khác trong cấu hình.</p>
+<p><code>profile_avatar.png · 18,012 byte · SHA-256: 0641edd3e9284b3893652879ae64db01624e8c2eae6222cf7bf40812b5831810</code></p></article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">FLAG</span><code>AJCCBC{prng_p1x3l_m4tr1x-aa502a8afd103b526bf8d3f8a8a8f663}</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../silent-resonance/index.html">Silent Resonance →</a></footer></main></body></html>

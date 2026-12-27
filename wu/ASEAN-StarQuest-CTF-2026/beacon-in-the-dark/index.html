@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Vì sao frame 280 phải đứng sau frame 946? Ghép lại 53 mảnh BMSP để đọc tài liệu vận hành.">
+  <title>Beacon in the Dark · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">STARQUEST 2026 · NETWORK FORENSICS</div><h1>Beacon in the Dark</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>06 / 14</span></div></header>
+<p class="wu-intro">Nếu mở từng gói UDP và tìm nguyên chuỗi flag, mình không thấy kết quả. Câu trả lời dài 72 byte, nằm vắt qua năm mảnh và có một mảnh được gửi hai lần.</p><nav class="wu-toc"><ul><li><a href="#s1">Tách đúng chiều của luồng cảm biến</a></li><li><a href="#s2">Sắp theo sequence thay vì thời gian</a></li><li><a href="#s3">Kiểm tra điểm kết thúc runbook</a></li><li><a href="#result">Flag</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Tách đúng chiều của luồng cảm biến</h2>
+<p>Mình mở <code>sensor_stream.pcapng</code> trong Wireshark. File dùng định dạng PCAP cổ điển dù tên có đuôi pcapng. Bộ lọc dưới đây giữ lại đúng 186 datagram từ frame 243 đến 1552 trong capture gốc.</p>
+<pre><code>ip.src == 10.42.1.88 &amp;&amp; ip.dst == 10.42.1.15 &amp;&amp; udp.srcport == 9200 &amp;&amp; udp.dstport == 9200</code></pre><p>Đầu mỗi payload có chữ <code>BMSP</code>. Đọc 10 byte đầu theo big-endian sẽ tách được magic (4 byte), stream (2), số thứ tự (2), loại (1) và độ dài (1). Mình đối chiếu độ dài khai báo với số byte thực tế còn lại trước khi ghép.</p>
+<h2 id="s2">2. Sắp theo sequence thay vì thời gian</h2>
+<p>Các frame 314, 763, 1114, 1258 và 1352 không thỏa bộ điều kiện header. Với stream <code>0x1337</code>, loại 3, mình thu được dải sequence liên tục 100–152. Mỗi lần gặp lại một sequence, mình yêu cầu nội dung phải giống hệt bản trước.</p>
+<figure><a href="evidence.png"><img src="evidence.png" alt="Ảnh chụp khi kiểm chứng lại: các mảnh 132–136 và frame tương ứng trong capture gốc."></a><figcaption>Ảnh chụp khi kiểm chứng lại: các mảnh 132–136 và frame tương ứng trong capture gốc.</figcaption></figure><p>Tính từ đầu tài liệu sau khi ghép, flag bắt đầu ở offset 657. Đối chiếu vùng này với ranh giới các mảnh cho thấy thứ tự cần đọc là:</p>
+<pre><code>Sequence    132    133    134        135    136
+Frame       447    946    280/460    979    491</code></pre><p>Frame 280 và 460 đều chứa mảnh 134. Chỉ giữ một bản, đặt nó sau frame 946. Nếu nối theo thời gian capture thì không những đảo thứ tự mà còn thừa dữ liệu.</p>
+<h2 id="s3">3. Kiểm tra điểm kết thúc runbook</h2>
+<p>Đoạn Python 3 dưới đây chỉ đọc capture bằng thư viện chuẩn. Mình kiểm tra đủ 53 mảnh và dấu kết thúc tài liệu trước khi lấy dòng ngay sau nhãn yêu cầu.</p>
+<pre><code>from pathlib import Path
+import struct
+b = Path(&#x27;sensor_stream.pcapng&#x27;).read_bytes()
+assert b[:4].hex() == &#x27;d4c3b2a1&#x27;
+i, parts = 24, {}
+while i &lt; len(b):
+    cap, wire = struct.unpack_from(&#x27;&lt;II&#x27;, b, i+8)
+    f = b[i+16:i+16+cap]
+    i += 16 + cap
+    if f[12:14] != b&#x27;\x08\x00&#x27; or f[23] != 17: continue
+    if f[26:34] != bytes([10,42,1,88,10,42,1,15]): continue
+    u = f[14 + 4*(f[14] &amp; 15):]
+    src, dst, size = struct.unpack_from(&#x27;!HHH&#x27;, u)
+    if (src, dst) != (9200, 9200): continue
+    assert cap == wire and size == len(u)
+    magic, sid, seq, kind, n = struct.unpack_from(&#x27;!4sHHBB&#x27;, u, 8)
+    if (magic, sid, kind, n) != (b&#x27;BMSP&#x27;, 0x1337, 3, len(u)-18): continue
+    assert parts.setdefault(seq, u[18:]) == u[18:]
+assert sorted(parts) == list(range(100,153))
+doc = b&#x27;&#x27;.join(parts[k] for k in sorted(parts))
+assert len(doc) == 1046 and doc.endswith(b&#x27;[END OF RUNBOOK STREAM]\n&#x27;)
+print(doc.split(b&#x27;EMERGENCY CONTROLLER OVERRIDE TOKEN:\n&#x27;)[1].splitlines()[0].decode())</code></pre><p><code>sensor_stream.pcapng · 444,683 byte · SHA-256: 4ee94162e673fe574bbb327812913a15b2ddef20222b4416e095258713637aca</code></p></article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">FLAG</span><code>AJCCBC{un3ncrypt3d_s3ns0r_chunk_str34m-69513bd5ab12f45abee69696c162b6e9}</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../chimera-gate/index.html">Chimera Gate →</a></footer></main></body></html>

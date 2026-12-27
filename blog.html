@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="assets/css/journal.css">
   <link rel="stylesheet" href="assets/css/evidence.css?v=16">
   <link rel="stylesheet" href="assets/css/appearance.css?v=11">
-  <link rel="stylesheet" href="assets/css/blog-reference.css?v=5">
+  <link rel="stylesheet" href="assets/css/blog-reference.css?v=9">
   <script src="assets/js/appearance.js?v=4"></script>
   <script>
     /* Chạy sớm: bật reveal và phủ màn nếu vừa chuyển trang; tự gỡ nếu app.js không tải được. */
@@ -69,7 +69,10 @@
   </header>
 
   <main id="main">
-    <div class="journal-shell journal-hero" aria-hidden="true"></div>
+    <div class="starry-night" role="img" aria-label="Đêm đầy sao của Vincent van Gogh, 1889">
+      <div class="starry-sky"><canvas aria-hidden="true"></canvas></div>
+    </div>
+    <script src="assets/js/starry-night.js" defer></script>
 
     <section class="journal-shell journal-library" id="journal-library" aria-labelledby="library-title">
       <aside class="blog-sidebar" aria-label="Hồ sơ và chủ đề blog">
@@ -79,8 +82,8 @@
         <div class="blog-sidebar-panel">
           <h3>Danh mục</h3>
           <div class="blog-sidebar-categories" role="group" aria-label="Lọc theo danh mục">
-            <button type="button" class="blog-filter-btn active" data-filter="all" aria-pressed="true">Tất cả <span data-count="all">42</span></button>
-            <button type="button" class="blog-filter-btn" data-filter="writeup" aria-pressed="false">CTF Writeups <span data-count="writeup">26</span></button>
+            <button type="button" class="blog-filter-btn active" data-filter="all" aria-pressed="true">Tất cả <span data-count="all">43</span></button>
+          <button type="button" class="blog-filter-btn" data-filter="writeup" aria-pressed="false">CTF Writeups <span data-count="writeup">27</span></button>
             <button type="button" class="blog-filter-btn" data-filter="lab" aria-pressed="false">HomeLab Blue Team <span data-count="lab">07</span></button>
             <button type="button" class="blog-filter-btn" data-filter="press" aria-pressed="false">Báo chí <span data-count="press">09</span></button>
           </div>
@@ -124,12 +127,12 @@
 
       <div class="journal-filter-row">
         <div class="blog-filters" role="group" aria-label="Lọc theo loại ghi chép">
-          <button type="button" class="blog-filter-btn active" data-filter="all" aria-pressed="true">Tất cả <span data-count="all">42</span></button>
-          <button type="button" class="blog-filter-btn" data-filter="writeup" aria-pressed="false">Write-ups <span data-count="writeup">26</span></button>
+          <button type="button" class="blog-filter-btn active" data-filter="all" aria-pressed="true">Tất cả <span data-count="all">43</span></button>
+          <button type="button" class="blog-filter-btn" data-filter="writeup" aria-pressed="false">Write-ups <span data-count="writeup">27</span></button>
           <button type="button" class="blog-filter-btn" data-filter="lab" aria-pressed="false">HomeLab Blue Team <span data-count="lab">07</span></button>
           <button type="button" class="blog-filter-btn" data-filter="press" aria-pressed="false">Báo chí <span data-count="press">09</span></button>
         </div>
-        <p class="journal-result-count" id="resultCount" role="status" aria-live="polite">42 bài viết</p>
+        <p class="journal-result-count" id="resultCount" role="status" aria-live="polite">43 bài viết</p>
       </div>
 
       <details class="journal-tag-picker">
@@ -138,6 +141,18 @@
       </details>
 
       <div class="notes-list" id="blogGrid">
+
+        
+        <article class="note-card" data-type="writeup" data-tags="ctf writeup asean starquest 2026 ajccbc forensics dfir ntfs shellbag dns android reverse web sql server chronos anomaly sticky fingers echoes of exfiltration stealth drm guard novacorp linked pivot the artifact green vs red beacon in the dark chimera gate covert pixel dispatcher silent resonance audio png steganography udp dispatch service echo kem rogue mdm core cryptography android jni osint the chemistry teacher ortity oliang wuchang bosch le.h gia định" data-date="2026-12-19">
+          <a class="note-cover is-short" style="--cover:#102c60;--cover-ink:#ffffff" href="wu/ASEAN-StarQuest-CTF-2026/index.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="note-cover-poster" src="wu/ASEAN-StarQuest-CTF-2026/image.png" alt="" loading="lazy"><span class="note-cover-meta">CTF WRITEUP · 2026</span></a>
+          <div class="note-body">
+            <div class="note-meta"><span><svg class="note-icon" aria-hidden="true"><use href="#i-date"/></svg><time datetime="2026-12-19">19/12/2026</time></span><span><svg class="note-icon" aria-hidden="true"><use href="#i-time"/></svg>Hạng 40 · 5.000 điểm · 25 bài đã giải</span></div>
+            <h3 class="note-title"><a href="wu/ASEAN-StarQuest-CTF-2026/index.html" target="_blank" rel="noopener noreferrer">ASEAN StarQuest CTF 2026</a></h3>
+            <p class="note-excerpt">Mình thi với tài khoản le.h, đại diện ĐH Gia Định. Mục lục gồm 13 bài về StarQuest và 2 bài Warm Up, kèm ảnh hồ sơ và bảng xếp hạng.</p>
+            <div class="note-foot"><span class="note-category">CTF Writeup</span><span class="blog-tag-pill">StarQuest 2026</span><span class="blog-tag-pill">Forensics</span><span class="blog-tag-pill">Crypto</span><span class="blog-tag-pill">Reverse</span><span class="blog-tag-pill">Web</span><code class="note-hash"></code></div>
+          </div>
+        </article>
+
         <article class="note-card" data-type="writeup" data-tags="ctf writeup cscv 2026 chung khảo chung kết for1 chatapp mobile forensics sqlite wal android apk chacha20" data-date="2026-10-21">
           <a class="note-cover is-short" style="--cover:#102c60;--cover-ink:#ffffff" href="wu/CSCV%202026/index.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="note-cover-poster" src="images/cscv-2026-banner.jpg" alt="" loading="lazy"><span class="note-cover-meta">CSCV 2026 · CHUNG KHẢO</span></a>
           <div class="note-body">

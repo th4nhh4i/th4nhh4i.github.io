@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Hai ticket của dịch vụ điều phối: phân biệt dữ liệu đọc được, dữ liệu đã xác thực và quyền truy cập vault.">
+  <title>Dispatch Service · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">STARQUEST 2026 · CRYPTO · GHI CHÚ PHÒNG THỦ</div><h1>Dispatch Service</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>10 / 14</span></div></header>
+<p class="wu-intro">Một ticket chứa JSON dễ khiến mình chú ý ngay tới nội dung của nó. Nhưng khi đánh giá quyết định mở vault, điều cần hỏi trước tiên là dịch vụ đã xác thực những byte nào và ai được phép thực hiện thao tác đó.</p><nav class="wu-toc"><ul><li><a href="#s1">Hai ticket, ba câu hỏi</a></li><li><a href="#s2">Kiểm tra cơ chế tiếp nhận AES-GCM</a></li><li><a href="#s3">Phân biệt hai loại quyết định</a></li><li><a href="#result">Flag theo bài giải gốc</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Hai ticket, ba câu hỏi</h2>
+<p>Ghi chép của bài Dispatch Service xoay quanh hai ticket, dữ liệu telemetry và bước kiểm tra ở vault. Mình tách chúng thành ba câu hỏi: thông điệp được biểu diễn thế nào, dịch vụ xác nhận tính toàn vẹn ra sao và chính sách nào quyết định quyền truy cập?</p>
+<p>Một bộ phân tích JSON chỉ trả lời câu hỏi đầu. Nó có thể đọc được tên trường và giá trị nhưng không thể chứng minh ai đã phát hành ticket. Ngay cả khi thông điệp hợp lệ, dịch vụ vẫn phải đối chiếu mục đích sử dụng của nó trước khi cho phép mở vault.</p>
+<h2 id="s2">2. Kiểm tra cơ chế tiếp nhận AES-GCM</h2>
+<p>Ở phía nhận, mình muốn thấy một điểm kiểm tra rõ ràng: thư viện AEAD xác thực thành công trước khi ứng dụng dùng nội dung. Nếu xác thực thất bại, quy trình phải dừng và không đưa dữ liệu chưa tin cậy cho phần xử lý nghiệp vụ.</p>
+<p>Ở phía phát hành, mình sẽ kiểm tra cách quản lý nonce cho từng khóa, nhất là lúc dịch vụ khởi động lại hoặc có nhiều tiến trình cùng phát ticket. Log vận hành chỉ cần mã sự kiện, phiên bản khóa và trạng thái xác thực; không cần lưu nguyên ticket hoặc khóa.</p>
+<h2 id="s3">3. Phân biệt hai loại quyết định</h2>
+<p>Trong bộ kiểm thử nội bộ, mình tách ba tình huống để khi có lỗi còn biết phải sửa ở đâu:</p>
+<pre><code>Xác thực     Phân quyền        Kết quả mong đợi
+Thất bại     Không xét         Dừng trước khi đọc nội dung
+Thành công   Không phù hợp     Từ chối thao tác vault
+Thành công   Phù hợp           Xử lý theo chính sách</code></pre><p>Đây là ghi chú phòng thủ dựa trên bài giải Dispatch Service. Flag bên dưới được chép từ kết quả đã lưu, không phải đầu ra của một phiên kiểm thử mới.</p>
+</article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">FLAG THEO BÀI GIẢI GỐC</span><code>AJCCBC{gcm_f0rb1dd3n_gh4sh_k3y-c0df528bedafd8af5cb5a6e7cb78231b}</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../echo-kem/index.html">Echo KEM →</a></footer></main></body></html>

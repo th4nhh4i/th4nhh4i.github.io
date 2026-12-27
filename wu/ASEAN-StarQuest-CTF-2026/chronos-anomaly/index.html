@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dựng lại thời điểm ghi dữ liệu từ $LogFile và tìm luồng NTFS ẩn trong một tệp chẩn đoán.">
+  <title>Chronos Anomaly · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">STARQUEST 2026 · WINDOWS FORENSICS</div><h1>Chronos Anomaly</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>01 / 14</span></div></header>
+<p class="wu-intro">Nếu chỉ xem ngày sửa cuối, mình sẽ loại ngay một tệp có vẻ đã nằm yên từ năm 2021. Nhưng nhật ký NTFS cho thấy chính mốc năm 2021 lại là giá trị được ghi sau cùng trong sự cố tháng 11/2026.</p><nav class="wu-toc"><ul><li><a href="#s1">Lần từ Security.evtx đến luồng dữ liệu</a></li><li><a href="#s2">Chọn đúng một trong hai bản ghi MFT</a></li><li><a href="#s3">Đọc lịch sử thay vì tin ngày sửa hiện tại</a></li><li><a href="#result">Flag</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Lần từ Security.evtx đến luồng dữ liệu</h2>
+<p>Trong Security.evtx, mình tìm chuỗi <code>EncodedCommand</code> dưới dạng UTF-16LE. Bản ghi bắt đầu ở <code>0x9170</code>, có EventRecordID gốc 2473 và nhắc đến <code>WmiPrvSE.exe</code>. Bản export đánh số lại các record, nên tìm bản ghi thứ 2473 theo thứ tự trong file sẽ không ra.</p>
+<p>Mình chỉ đọc phần Base64 dưới dạng UTF-16LE, không chạy lệnh. Hai chuỗi đáng chú ý là <code>C:\ProgramData\Diagnostics\diagtrack_cache.dat</code> và <code>syspulse.dat</code>. Tên thứ hai là luồng dữ liệu thay thế (ADS) của tệp thứ nhất. Vì thế, tìm một file riêng tên syspulse.dat sẽ bỏ sót nó.</p>
+<h2 id="s2">2. Chọn đúng một trong hai bản ghi MFT</h2>
+<p>Tìm tên luồng trong <code>$MFT</code> trả về hai kết quả. Mỗi bản ghi dài 1.024 byte. Sau khi kiểm tra fixup và cờ tại offset 0x16, mình giữ record 153662 đang sử dụng. Record 154857 đã bị giải phóng nhưng vẫn còn tên luồng và một đoạn dữ liệu khác.</p>
+<figure><a href="evidence.png"><img src="evidence.png" alt="Ảnh chụp khi kiểm chứng lại: hai record cùng tên nhưng chỉ một record còn được sử dụng."></a><figcaption>Ảnh chụp khi kiểm chứng lại: hai record cùng tên nhưng chỉ một record còn được sử dụng.</figcaption></figure><p>Thuộc tính <code>$DATA</code> có tên nằm ngay trong record. Đoạn 233 byte bắt đầu tại <code>0x960fa18</code> khớp toàn bộ bản trích đã lưu, kể cả BOM UTF-8 và CRLF. Có thể kiểm tra riêng bước này bằng Python 3 trong thư mục chứa hai file:</p>
+<pre><code>from pathlib import Path
+with open(&#x27;$MFT&#x27;, &#x27;rb&#x27;) as f:
+    f.seek(0x960fa18)
+    ads = f.read(233)
+assert ads == Path(&#x27;syspulse.dat.b64&#x27;).read_bytes()
+print(ads[:11].hex(&#x27; &#x27;))</code></pre><h2 id="s3">3. Đọc lịch sử thay vì tin ngày sửa hiện tại</h2>
+<p>Mình đối chiếu các giao dịch trỏ về đúng record trong <code>$LogFile</code>. Ở <code>0x407bf0</code> là thao tác thêm thuộc tính mang tên luồng. Hai lần cập nhật sau có giá trị mới của lần đầu trùng giá trị cũ của lần sau. Đây là cách nối hai giao dịch thay vì chỉ so ngày tháng.</p>
+<pre><code>UTC                     Dấu vết
+17/11/2026 23:32:36.903603  Giá trị cũ, khớp $FILE_NAME
+17/11/2026 23:32:46.773633  Redo tại 0x4088e0
+24/03/2021 06:15:00         Redo tại 0x40a280, khớp $SI
+17/11/2026 23:33:12.938198  Security 2473</code></pre><p>Ba dòng đầu là các giá trị LastWrite theo thứ tự cập nhật, không phải ba thời điểm thực thi. Sự kiện 2473 xuất hiện sau đó nên riêng nó chưa đủ để kết luận đây là điểm xâm nhập đầu tiên. Trong bản cấu hình đã khôi phục, giá trị cần lấy nằm ở trường <code>payload</code> của <code>staging.json</code>, không phải tên stream.</p>
+<pre><code>import json
+from pathlib import Path
+print(json.loads(Path(&#x27;staging.json&#x27;).read_text(&#x27;utf-8&#x27;))[&#x27;payload&#x27;])</code></pre><p><code>$MFT · 173,015,040 byte · SHA-256: b760abf58a3d18a5a34d58c1b1289dc98312550ce87a34734eb6776877b0a0fd</code></p></article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">FLAG</span><code>AJCCBC{mft_t1m3st0mp_4ds_hunt-faed7d39aa0e6c7222ce39fa48ef7f2f}</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../sticky-fingers/index.html">Sticky Fingers →</a></footer></main></body></html>

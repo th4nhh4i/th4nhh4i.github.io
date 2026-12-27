@@ -1,32 +1,29 @@
 /* Field Notes layout inspired by the reference blog. The existing palette is inherited. */
-.journal-page .journal-hero {
+.starry-night {
   position: relative;
-  isolation: isolate;
-  min-height: 338px;
-  display: flex;
-  align-items: flex-end;
-  padding: 100px 0 40px;
+  height: clamp(182px, 26vw, 420px);
   margin-bottom: 22px;
-}
-.journal-page .journal-hero::before,
-.journal-page .journal-hero::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 100vw;
-  height: 100%;
-  transform: translateX(-50%);
+  overflow: hidden;
+  background: #0b142c;
   pointer-events: none;
-  z-index: -1;
 }
-.journal-page .journal-hero::before {
-  background: url("../../images/blog-city-banner.png") center 43% / cover no-repeat;
-  filter: hue-rotate(32deg) saturate(.7);
+.starry-sky {
+  position: absolute;
+  inset: 0;
+  background: url("../../images/starry-night.jpg") 95% 15% / cover no-repeat;
+  filter: saturate(1.15) contrast(1.09);
 }
-.journal-page .journal-hero::after {
-  background: linear-gradient(90deg, var(--bg) 0%, #0b0b0ecc 18%, #0b0b0e45 72%),
-              linear-gradient(0deg, var(--bg), transparent 38%, #0b0b0e77);
+.starry-sky canvas { position:absolute; inset:0; width:100%; height:100%; }
+.starry-night::after {
+  content: "";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(0deg,var(--bg),transparent 26%,transparent 80%,#030b2244),
+              linear-gradient(90deg,#03092066,transparent 40%,transparent 92%,#04092540);
+}
+@media (max-width: 620px) {
+  .starry-night { height:clamp(175px, 48vw, 240px); margin-bottom:14px; }
+  .starry-sky { left:-27%; }
 }
 .journal-page .journal-intro { max-width: 650px; }
 .journal-page .journal-intro h1 { font-size: clamp(35px, 4vw, 53px); line-height: 1.14; letter-spacing: -.045em; text-shadow: 0 3px 20px #0009; }
@@ -72,28 +69,31 @@
 .journal-page .journal-tag-picker { margin-bottom: 18px; }
 .journal-page .notes-list { gap: 16px; }
 .journal-page .note-card {
-  grid-template-columns: minmax(0,1fr) 222px;
-  min-height: 184px;
+  grid-template-columns: minmax(0,1fr) calc(100% / 3 + 12px);
+  min-height: 202px;
   border-color: var(--line);
   border-radius: 15px;
   background: var(--panel);
   box-shadow: 0 10px 26px #0002;
 }
 .journal-page .note-card:hover { background: var(--panel-raised); border-color: var(--purple); }
-.journal-page .note-body { grid-column: 1; grid-row: 1; padding: 20px 9px 18px 22px; }
+.journal-page .note-body { grid-column: 1; grid-row: 1; padding: 20px 18px 18px 22px; }
 .journal-page .note-body::before { content: ""; position: absolute; left: 12px; top: 21px; width: 3px; height: 23px; border-radius: 3px; background: var(--purple); }
 .journal-page .note-cover {
   grid-column: 2;
   grid-row: 1;
   min-height: 0;
-  margin: 12px;
-  padding: 16px 16px 33px;
+  margin: 12px 12px 12px 0;
+  padding: 10px 10px 30px;
   clip-path: none;
   border-radius: 10px;
 }
-.journal-page .note-cover.has-image { padding: 12px 12px 33px; }
-.journal-page .note-cover.has-image img { max-height: 145px; }
-.journal-page .note-cover-logo { max-height: 98px; }
+
+.journal-page .note-cover.has-image img { max-height: 138px; }
+.journal-page .note-cover-logo { max-width: 94%; height: 138px; max-height: 138px; padding: 8px; }
+.journal-page .note-cover-logo.is-wide { width: 94%; height: auto; }
+.journal-page:not(.is-lab-view) .notes-list { grid-auto-rows: 1fr; }
+.journal-page .note-cover-meta { left: 12px; bottom: 10px; }
 .journal-page .note-cover-meta { font-size: 7px; }
 .journal-page .note-meta { justify-content: flex-start; gap: 5px 15px; font-size: 10px; }
 .journal-page .note-icon { width: 12px; height: 12px; }
@@ -106,9 +106,8 @@
 .journal-page .note-hash { display: none; }
 
 @media (max-width: 1050px) {
-  .journal-page .journal-shell.journal-hero { padding-top: 95px; }
+
   .journal-page .journal-library { grid-template-columns: 214px minmax(0,1fr); gap: 0 18px; }
-  .journal-page .note-card { grid-template-columns: minmax(0,1fr) 180px; }
   .journal-page .note-title { font-size: 17px; }
   .journal-page .note-foot .blog-tag-pill:nth-of-type(n+5) { display: none; }
 }
@@ -116,15 +115,14 @@
   .journal-page .journal-library { display: block; }
   .journal-page .blog-sidebar { display: none; }
   .journal-page .journal-filter-row .blog-filters { display: flex; }
-  .journal-page .note-card { grid-template-columns: minmax(0,1fr) 190px; }
 }
 @media (max-width: 620px) {
-  .journal-page .journal-shell.journal-hero { min-height: 330px; padding: 100px 0 24px; }
-  .journal-page .journal-hero::after { background: linear-gradient(0deg,var(--bg),#0b0b0e88 65%,#0b0b0e66); }
+
+
   .journal-page .journal-intro h1 { font-size: 38px; }
   .journal-page .journal-lead { font-size: 11px; }
   .journal-page .note-card { display: flex; flex-direction: column; }
-  .journal-page .note-cover { order: -1; height: 150px; margin: 10px 10px 0; clip-path: none; }
+  .journal-page .note-cover { order: -1; height: 182px; margin: 10px 10px 0; clip-path: none; }
   .journal-page .note-body { padding: 18px 17px 17px; }
   .journal-page .note-body::before { display: none; }
   .journal-page .note-title { font-size: 18px; }
@@ -132,8 +130,8 @@
 }
 
 /* Decorative banner after removing the introductory text. */
-.journal-page .journal-shell.journal-hero { min-height: 180px; padding: 0; margin-bottom: 22px; }
-@media (max-width: 620px) { .journal-page .journal-shell.journal-hero { min-height: 135px; padding: 0; } }
+
+
 
 /* Compact archive for the seven HomeLab Blue Team reports. */
 .journal-page .library-title-lab,
@@ -258,3 +256,4 @@
   .journal-page.is-lab-view .note-title::after { display: none; }
   .journal-page.is-lab-view .note-meta { margin-left: 0; }
 }
+.journal-page .note-cover-poster { object-fit: contain; object-position: center; padding-bottom: 24px; }

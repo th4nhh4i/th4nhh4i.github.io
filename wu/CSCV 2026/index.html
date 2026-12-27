@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Mục lục writeup CSCV 2026 vòng Chung khảo của Th4nhH4i.">
-  <title>CSCV 2026 - Chung khảo · Mục lục writeup | Th4nhH4i</title>
+  <meta name="description" content="Writeup CSCV 2026 Chung khảo của Th4nhH4i. FOR01 phân tích ChatApp và SQLite WAL. FOR02 khôi phục đường dẫn từ NTFS USN Journal.">
+  <title>CSCV 2026 - Chung khảo · Forensics Writeup | Th4nhH4i</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,54 +18,272 @@
   </script>
   <link rel="stylesheet" href="../../assets/css/appearance.css?v=11">
   <style>
-    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0;color-scheme:dark; }
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
     * { box-sizing:border-box; }
-    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.7 'Plus Jakarta Sans',system-ui,sans-serif; }
-    .shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 100px; }
-    .back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
-    .back:hover { color:var(--lime); }
-    .banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
-    header { padding:28px 0 26px;border-bottom:1px solid var(--line); }
-    .eyebrow { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
-    h1 { margin:12px 0 11px;font-size:clamp(30px,4vw,46px);line-height:1.17;letter-spacing:-.04em; }
-    .intro { max-width:640px;margin:0;color:var(--muted);font-size:13px; }
-    .list-head { display:flex;justify-content:space-between;align-items:center;gap:12px;margin:36px 0 16px; }
-    h2 { margin:0;font-size:16px;font-weight:600; }
-    .count { color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.08em; }
-    .toc-list { list-style:none;margin:0;padding:0; }
-    .entry { border:1px solid var(--line);border-radius:13px;background:var(--panel);transition:border-color .2s,transform .2s; }
-    .entry:hover,.entry:focus-within { border-color:var(--purple);transform:translateY(-2px); }
-    .entry a { display:grid;grid-template-columns:64px minmax(0,1fr) 20px;align-items:center;gap:18px;padding:20px 23px;color:inherit;text-decoration:none; }
-    .entry-no { display:grid;place-items:center;width:54px;height:54px;border:1px solid var(--purple);border-radius:11px;color:var(--purple);font:700 13px 'DM Mono',monospace; }
-    .entry-label { display:block;margin-bottom:5px;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.09em; }
-    .entry-title { display:block;font-size:18px;font-weight:650;line-height:1.35; }
-    .entry-desc { display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.6; }
-    .entry-arrow { align-self:center;color:var(--lime);font-size:24px; }
-    @media(max-width:600px) { .shell { width:calc(100% - 32px);padding-top:24px; } .entry a { grid-template-columns:42px minmax(0,1fr) 15px;gap:10px;padding:16px; } .entry-no { width:40px;height:40px;font-size:11px; } .entry-title { font-size:15px; } .entry-desc { font-size:11px; } .banner { max-height:160px; } }
-    @media(prefers-reduced-motion:reduce) { .entry { transition:none; } }
-  </style>
-</head>
-<body>
-  <main class="shell">
-    <a class="back" href="../../blog.html?type=writeup#journal-library">← FIELD NOTES</a>
-    <img class="banner" src="../../images/cscv-2026-banner.jpg" alt="Cybersecurity Student Contest 2026">
-    <header>
-      <div class="eyebrow">CSCV 2026 · CHUNG KHẢO · TH4NHH4I</div>
-      <h1>Mục lục writeup.</h1>
-      <p class="intro">Các lời giải vòng Chung khảo CSCV 2026 được sắp theo từng thử thách. Hiện mình đã hoàn thành FOR01.</p>
-    </header>
-    <section aria-labelledby="toc-heading">
-      <div class="list-head"><h2 id="toc-heading">Forensics</h2><span class="count">01 BÀI VIẾT</span></div>
-      <ol class="toc-list">
-        <li class="entry">
-          <a href="For1/index.html">
-            <span class="entry-no">01</span>
-            <span><span class="entry-label">FOR01 · MOBILE FORENSICS</span><span class="entry-title">Tìm thông điệp ẩn trong ChatApp</span><span class="entry-desc">Khôi phục tin nhắn từ SQLite WAL, phân tích Android APK và giải mã bằng ChaCha20.</span></span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-      </ol>
-    </section>
-  </main>
-</body>
-</html>
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h3 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h3 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .wu-body .clip {display:block;overflow:hidden;border:1px solid var(--line);border-radius:10px}
+.wu-body .clip img {max-width:none;width:100%;border:0;border-radius:0}
+.folder {aspect-ratio:970/204}
+.wu-body .folder img {width:191.55%}
+.journal {max-width:733px;margin:auto;aspect-ratio:733/654}
+.journal img {margin-top:-10.8%!important}
+.wu-body figcaption {font-size:13px}
+.wu-body table {font-variant-numeric:tabular-nums}
+.wu-body td:first-child {white-space:nowrap}
+@media(max-width:600px){.wu-body th,.wu-body td{padding:6px;font-size:12px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}}
+
+.wu-shell{width:min(820px,calc(100% - 36px))}
+.wu-head{border:0;padding-bottom:12px}
+.wu-toc{background:none;border:0;border-left:2px solid var(--purple);border-radius:0;margin:16px 0 36px;padding:3px 18px}
+.wu-toc ul{list-style:none;padding:0;margin:8px 0 0}
+.wu-toc a{font-size:14px}
+.wu-toc a:hover,.wu-toc a[aria-current]{color:var(--purple)}
+.wu-toc li ul{margin:5px 0 16px 12px}
+.wu-toc li li a{font-size:12px;color:var(--muted)}
+.chapter{scroll-margin-top:22px;border-top:1px solid var(--line);padding-top:32px;margin:24px 0 56px}
+.chapter h2{font-size:clamp(25px,4vw,34px);line-height:1.3;letter-spacing:-.03em;margin:10px 0 20px}
+.wu-body h3{font-size:clamp(19px,3vw,23px);margin:32px 0 12px;padding:0;border:0}
+.wu-body p{line-height:1.85}
+.wu-flag{box-shadow:none}
+.wu-foot{display:flex;justify-content:space-between;gap:16px}
+@media(min-width:1310px){.wu-toc{position:fixed;left:calc(50% + 444px);top:12vh;width:min(240px,calc(50% - 460px));max-height:78vh;overflow:auto;margin:0;padding:0 12px;border-left:1px solid var(--line);line-height:1.5}.wu-toc a{font-size:13px}.wu-toc li{margin:7px 0}}
+@media(max-width:660px){.wu-toc li ul{display:none}.wu-toc{padding-left:12px}.wu-toc li{margin:9px 0}.wu-body pre code{word-break:break-word}}
+</style></head>
+<body><main class="wu-shell" id="top">
+<a class="wu-back" href="../../blog.html?type=writeup#journal-library">← FIELD NOTES</a>
+<img class="wu-banner" src="../../images/cscv-2026-banner.jpg" alt="Cybersecurity Student Contest 2026">
+<header class="wu-head">
+<div class="wu-kicker">CSCV 2026 · CHUNG KHẢO</div>
+<h1>Forensics Writeup</h1>
+<div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-10-21">21/10/2026</time><span>02 thử thách</span></div>
+</header>
+<p class="wu-intro">Ở FOR01, mình tìm lại tin nhắn trong các trang cũ của SQLite. Sang FOR02, mình lần theo nhật ký NTFS để dựng lại đường dẫn của một tệp đã bị xóa. Cả hai bài đều bắt đầu từ một câu hỏi chung. Khi dữ liệu hiện tại không còn thứ mình cần, lịch sử thay đổi còn giữ được gì?</p>
+<nav class="wu-toc" aria-label="Mục lục"><ul><li><a href="#for01">FOR01 · ChatApp</a><ul><li><a href="#boi-canh-va-du-lieu-nhan-uoc">Bối cảnh và dữ liệu nhận được</a></li><li><a href="#dau-vet-bat-thuong-trong-wal">Dấu vết bất thường trong WAL</a></li><li><a href="#tim-quy-tac-chon-va-thu-tu-byte">Tìm quy tắc chọn và thứ tự byte</a></li><li><a href="#giai-ma-thong-iep">Giải mã thông điệp</a></li></ul></li><li><a href="#for02">FOR02 · NTFS</a><ul><li><a href="#anh-dia">Vùng trống bị ghi đè, còn tìm được gì?</a></li><li><a href="#record-130">Hai đối tượng cùng mang số 130</a></li><li><a href="#duong-dan">Lần ngược từ tệp về thư mục gốc</a></li><li><a href="#kiem-tra">Kiểm tra lại và nộp flag</a></li></ul></li></ul></nav><article><section class="chapter" id="for01"><div class="wu-kicker">FOR01 · MOBILE FORENSICS</div><h2>Tìm thông điệp ẩn trong ChatApp</h2><div class="wu-body">
+<blockquote>
+<p><strong>Thể loại:</strong> Mobile Forensics · SQLite WAL · Android APK · ChaCha20<br />
+<strong>Mục tiêu:</strong> tìm <code>secret_message</code> và nộp theo dạng <code>CSCV2026{&lt;secret_message&gt;}</code>.</p>
+</blockquote>
+<h3 id="boi-canh-va-du-lieu-nhan-uoc">Bối cảnh và dữ liệu nhận được</h3>
+<p>Đề <strong>FOR01</strong> mô tả một chiếc điện thoại bị thu giữ trong quá trình điều tra. Dữ liệu của ứng dụng nhắn tin nội bộ đã được trích xuất; nhiệm vụ của mình là tìm thông điệp bí mật ẩn trong đó.</p>
+<figure><img src="For1/images/00-for01-de-bai.png" alt="Ảnh chụp đề FOR01 với mô tả điều tra ứng dụng nhắn tin và định dạng flag CSCV2026" loading="lazy"><figcaption>Ảnh chụp đề FOR01 với mô tả điều tra ứng dụng nhắn tin và định dạng flag CSCV2026</figcaption></figure>
+<p>Thư mục <code>artifact</code> có <code>chatapp.apk</code>, cơ sở dữ liệu SQLite <code>databases/chatapp.db</code> cùng hai tệp đi kèm <code>chatapp.db-wal</code>, <code>chatapp.db-shm</code>, và cấu hình <code>shared_prefs/chat_prefs.xml</code>. Tệp WAL đặc biệt đáng chú ý: SQLite lưu các phiên bản trang cơ sở dữ liệu theo cơ chế ghi trước vào WAL, nên nó có thể giữ dấu vết mà truy vấn trạng thái hiện tại không còn cho thấy. <a href="https://www.sqlite.org/wal.html">Tài liệu SQLite về WAL</a> giải thích cách bản ghi giao dịch được thêm vào tệp này và cách SQLite chọn phiên bản trang để đọc.</p>
+<figure><img src="For1/images/01-artifact-folder.jpg" alt="Thư mục artifact gốc mở trong File Explorer, gồm chatapp.apk, databases và shared_prefs" loading="lazy"><figcaption>Thư mục artifact gốc mở trong File Explorer, gồm chatapp.apk, databases và shared_prefs</figcaption></figure>
+<figure><img src="For1/images/02-sqlite-files.jpg" alt="Ba tệp chatapp.db, chatapp.db-shm và chatapp.db-wal trong thư mục databases" loading="lazy"><figcaption>Ba tệp chatapp.db, chatapp.db-shm và chatapp.db-wal trong thư mục databases</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th style="text-align: right;">Kích thước</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chatapp.apk</code></td>
+<td style="text-align: right;">11.764.975 byte</td>
+<td><code>65aa2173bbc269db1c03521f422870c31fc5b0c3a8f9c54dd60e6827a906926e</code></td>
+</tr>
+<tr>
+<td><code>chatapp.db</code></td>
+<td style="text-align: right;">9.072.640 byte</td>
+<td><code>ca8840dc01df7e78d2bbab5277aca5b7eefe4ae2865bfe94453a418917c3ec4f</code></td>
+</tr>
+<tr>
+<td><code>chatapp.db-wal</code></td>
+<td style="text-align: right;">24.752 byte</td>
+<td><code>8cd5fc0926b126ee6f9a4cbfa0fdd6f69bcb896f6d7454b0286874bf248ec4c4</code></td>
+</tr>
+</tbody>
+</table>
+<p>Mình phân tích trên bản sao để không làm thay đổi artifact gốc. Điều này quan trọng với WAL: mở cơ sở dữ liệu cùng tệp <code>-wal</code> bằng một kết nối có quyền ghi có thể làm phát sinh checkpoint và thay đổi bản sao WAL. Script tái lập ở cuối bài chỉ đọc byte từ nguồn rồi dựng snapshot trong một tệp tạm.</p>
+<h3 id="dau-vet-bat-thuong-trong-wal">Dấu vết bất thường trong WAL</h3>
+<p>Truy vấn <code>chatapp.db</code> ở trạng thái hiện tại cho thấy hai bảng <code>threads</code> và <code>messages</code>, gồm <strong>5 nhóm và 951 tin nhắn</strong>. Các tin nhắn nhìn chung là hội thoại thường ngày; tìm trực tiếp flag hoặc thông điệp bí mật trong cột <code>body</code> không cho kết quả.</p>
+<p>Mình chuyển sang đọc cấu trúc <code>chatapp.db-wal</code>. Header WAL dài 32 byte; với kích thước trang 4.096 byte, mỗi frame gồm header 24 byte và một trang dữ liệu 4.096 byte. Tệp dài 24.752 byte, đúng bằng <code>32 + 6 × (24 + 4.096)</code>, tức có <strong>6 frame</strong>. <a href="https://www.sqlite.org/fileformat2.html#walformat">Định dạng tệp SQLite</a> mô tả cấu trúc header và frame này.</p>
+<pre><code class="language-python">import struct
+
+wal = open(&quot;databases/chatapp.db-wal&quot;, &quot;rb&quot;).read()
+page_size = struct.unpack_from(&quot;&gt;I&quot;, wal, 8)[0]  # 4096
+for i in range((len(wal) - 32) // (24 + page_size)):
+    offset = 32 + i * (24 + page_size)
+    page_no, db_pages = struct.unpack_from(&quot;&gt;II&quot;, wal, offset)
+    print(i, page_no, db_pages)
+</code></pre>
+<pre><code class="language-text">0 2215 2215
+1 3    0
+2 2166 0
+3 2214 0
+4 2215 2215
+5 2215 2215
+</code></pre>
+<p>Trang <strong>2215</strong> xuất hiện ở frame 0, 4 và 5. Đây là lý do để so sánh các phiên bản của cùng một trang. Mình lấy 4.096 byte dữ liệu của từng frame, thay vào đúng vị trí trang 2215 trên <strong>bản sao</strong> <code>chatapp.db</code>, rồi truy vấn bản dựng lại bằng SQLite.</p>
+<table>
+<thead>
+<tr>
+<th>Phiên bản trang 2215</th>
+<th style="text-align: right;">Số tin nhắn truy vấn được</th>
+<th>ID 888–919</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frame 0</td>
+<td style="text-align: right;">919</td>
+<td>32 dòng có <code>body</code> dạng Base64</td>
+</tr>
+<tr>
+<td>Frame 4</td>
+<td style="text-align: right;">887</td>
+<td>Không còn các dòng này</td>
+</tr>
+<tr>
+<td>Frame 5 / DB hiện tại</td>
+<td style="text-align: right;">951</td>
+<td>ID được dùng lại với hội thoại bình thường</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ, ở frame 0, ID <strong>888</strong> thuộc nhóm <code>ATTT Group</code>, do <strong>Quân</strong> gửi lúc <strong>02/09/2026 11:00:07 UTC+7</strong>, có <code>body = Yw==</code>. Giải Base64 được đúng một byte <code>0x63</code>. Trong DB hiện tại, chính ID 888 lại có nội dung “user đó đổi mật khẩu chưa, ai confirm giúp”. ID 889 và 890 đều chứa <code>wg==</code> trong frame 0, mỗi chuỗi cho byte <code>0xc2</code>. Sự thay đổi đồng loạt của 32 dòng cho thấy bản cũ trong WAL mới là dấu vết cần theo tiếp.</p>
+<p>Mình trích toàn bộ ID <strong>888–919</strong> thành <a href="For1/recovered_messages.csv">bảng đối chiếu</a>. Nếu chỉ ghép 32 byte theo ID tăng dần thì thu được chuỗi nhị phân sau, chưa phải bản rõ:</p>
+<pre><code class="language-text">63c2c25fc84999828d79c52b5ff343eba9a20132af2c552b3e7f8cacfbc74713
+</code></pre>
+<h3 id="tim-quy-tac-chon-va-thu-tu-byte">Tìm quy tắc chọn và thứ tự byte</h3>
+<p>Để hiểu 32 byte này, mình xem <code>chatapp.apk</code>. Lớp <code>com.example.chatapp.Constants</code> chứa các giá trị:</p>
+<figure><img src="For1/images/04-apk-constants.jpg" alt="Lớp Constants được trích từ APK mở trong Notepad, hiển thị NONCE_HEX, ORDER_XOR, SECRET_MESSAGE và SELECT_MOD" loading="lazy"><figcaption>Lớp Constants được trích từ APK mở trong Notepad, hiển thị NONCE_HEX, ORDER_XOR, SECRET_MESSAGE và SELECT_MOD</figcaption></figure>
+<pre><code class="language-text">SECRET_MESSAGE = &quot;sqlite3_forensics_2026&quot;
+SELECT_MOD     = 3
+ORDER_XOR      = 931071618  # 0x377f0682
+NONCE_HEX      = &quot;706eeff3706eeff3706eeff3706eeff3&quot;
+</code></pre>
+<p><code>ORDER_XOR</code> bằng magic <code>0x377f0682</code> ở đầu WAL. Giá trị này vừa củng cố hướng kiểm tra WAL, vừa gợi ý dùng XOR khi xử lý thứ tự. <code>SELECT_MOD</code> cho thấy cần chọn một phần bản ghi thay vì giải cả 32 byte. Phần chưa rõ là áp dụng chúng lên ID hay timestamp; mình kiểm tra các cách tương ứng và dùng kết quả giải mã có nghĩa để xác nhận.</p>
+<p>Quy tắc khớp là <strong>giữ các dòng có <code>(timestamp ^ ORDER_XOR) % SELECT_MOD == 0</code></strong>, rồi <strong>sắp tăng dần theo <code>timestamp ^ ORDER_XOR</code></strong>. Có 16 dòng được chọn, với ID theo đúng thứ tự:</p>
+<pre><code class="language-text">888, 891, 892, 895, 894, 901, 904, 902, 900, 907, 905, 910, 909, 913, 912, 915
+</code></pre>
+<p>Sau khi giải Base64 từng <code>body</code> và ghép theo thứ tự đó, ciphertext là:</p>
+<pre><code class="language-text">635fc88299f3a9435f32a2552c7f3eac
+</code></pre>
+<p>Chú ý ID <strong>895 đứng trước 894</strong> trong chuỗi đã sắp; ghép theo ID tăng dần sẽ cho ciphertext khác. Đây là bước dễ làm sai nhất của bài.</p>
+<h3 id="giai-ma-thong-iep">Giải mã thông điệp</h3>
+<p>Tệp <code>shared_prefs/chat_prefs.xml</code> có giá trị <code>device_salt = bVaN8B8ekPGF5tPMwKoubg==</code>. Giải Base64 được 16 byte <code>6d568df01f1e90f185e6d3ccc0aa2e6e</code>. Mình lấy SHA-256 của <code>SECRET_MESSAGE</code> ở dạng UTF-8 <strong>nối trực tiếp</strong> với salt này để tạo khóa 32 byte:</p>
+<figure><img src="For1/images/03-device-salt.jpg" alt="Tệp chat_prefs.xml mở trong Notepad với giá trị device_salt" loading="lazy"><figcaption>Tệp chat_prefs.xml mở trong Notepad với giá trị device_salt</figcaption></figure>
+<pre><code class="language-text">SHA256(b&quot;sqlite3_forensics_2026&quot; + device_salt)
+= a8dab43b712b4880894ab4bc0515a8748b81368c5f44d4dd43067c9172cbe6c6
+</code></pre>
+<p>Dùng khóa đó, nonce 16 byte từ <code>NONCE_HEX</code>, và ChaCha20 để giải mã ciphertext. Mã dưới đây là phần cốt lõi; <a href="For1/solve.py">script đầy đủ</a> còn tự dựng snapshot từ WAL:</p>
+<pre><code class="language-python">import base64
+import hashlib
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
+
+salt = base64.b64decode(&quot;bVaN8B8ekPGF5tPMwKoubg==&quot;)
+key = hashlib.sha256(b&quot;sqlite3_forensics_2026&quot; + salt).digest()
+nonce = bytes.fromhex(&quot;706eeff3706eeff3706eeff3706eeff3&quot;)
+ciphertext = bytes.fromhex(&quot;635fc88299f3a9435f32a2552c7f3eac&quot;)
+
+message = Cipher(algorithms.ChaCha20(key, nonce), mode=None) \
+    .decryptor().update(ciphertext).decode(&quot;ascii&quot;)
+print(message)
+</code></pre>
+<pre><code class="language-text">W4l_1s_s0_c00l!!
+</code></pre>
+<p>Thư viện <code>cryptography</code> nhận khóa ChaCha20 dài 32 byte và tham số nonce dài 16 byte cho API này; vì vậy cần truyền đúng toàn bộ <code>NONCE_HEX</code>, không cắt còn 12 byte như ở một số API khác. <a href="https://cryptography.io/en/latest/hazmat/primitives/symmetric-encryption/#cryptography.hazmat.primitives.ciphers.algorithms.ChaCha20">Tài liệu <code>cryptography</code> về ChaCha20</a>.</p>
+<p>Để kiểm tra từ artifact gốc, chạy:</p>
+<pre><code class="language-powershell">python solve.py &quot;F:\CSCV\CHUNG KHẢO\artifact&quot;
+</code></pre>
+<pre><code class="language-text">Ciphertext: 635fc88299f3a9435f32a2552c7f3eac
+Secret message: W4l_1s_s0_c00l!!
+</code></pre>
+    </div><div class="wu-flag"><span class="wu-flag-label">FOR01 · FLAG</span><code>CSCV2026{W4l_1s_s0_c00l!!}</code></div></section><section class="chapter" id="for02"><div class="wu-kicker">FOR02 · DISK FORENSICS</div><h2>Khôi phục đường dẫn tệp đã xóa trên NTFS</h2><p class="wu-intro">Chỉ trong 27 mili giây, record 130 của NTFS chuyển từ một tệp văn bản sang một thư mục. Nếu lần theo record này trong bảng MFT hiện tại, mình sẽ đi nhầm ngay từ bước đầu.</p><div class="wu-body">
+<h3 id="anh-dia">Vùng trống bị ghi đè, còn tìm được gì?</h3>
+<p>Máy trạm bị xâm nhập. Kẻ tấn công đã xóa dữ liệu rồi ghi đè toàn bộ vùng trống trên phân vùng. Chi tiết giúp mình chọn hướng giải nằm ở dòng cuối của đề. Để lấy flag, mình chỉ cần biết tệp từng có tên gì và nằm trong thư mục nào.</p>
+<figure><a href="For2/images/de-bai.png"><img src="For2/images/de-bai.png" alt="Đề FOR02 của CSCV 2026 và mã SHA-256 của raw.E01"></a><figcaption>Hình 1. Mẫu <code>&lt;full_filepath&gt;</code> gợi ý cần giữ cả tên tệp ở cuối đường dẫn.</figcaption></figure>
+<p>Mình kiểm tra <code>raw.E01</code> bằng PowerShell. SHA-256 trùng với giá trị trên đề.</p>
+<pre><code class="language-powershell">(Get-FileHash .\raw.E01 -Algorithm SHA256).Hash.ToLower()
+c98969cbd394ae92f9bf449c1657e7b230a9050daa953dc04950657ee5bd7e24</code></pre>
+<figure><div class="clip folder"><img src="For2/images/raw-e01.jpg" alt="File Explorer hiển thị raw.E01 trong thư mục for2, dung lượng 6.650.324 KB"></div><figcaption>Hình 2. Ổ F trong thanh địa chỉ là nơi mình lưu ảnh đĩa để phân tích.</figcaption></figure>
+<p>Mở luồng dữ liệu bên trong E01, mình gặp boot sector NTFS ngay tại offset 0. Volume có nhãn <code>Data</code>. Trong <code>$MFT</code>, bảng ghi thông tin tệp và thư mục của NTFS, mình vẫn đọc được tên một số tệp đã xóa như <code>Contract appendix 13.txt</code> và <code>Rollout plan 5.txt</code>.</p>
+<p>Cả hai tên đều có vẻ liên quan đến dữ liệu nội bộ. Để phân biệt các ứng viên, mình chuyển sang <code>$Extend\$UsnJrnl:$J</code>. Nhật ký này lưu tên đối tượng, tham chiếu đến thư mục cha và lý do thay đổi ở thời điểm xảy ra sự kiện. Nhờ vậy mình có thể tìm cả những tên đã biến mất khỏi MFT hiện tại.</p>
+<h3 id="record-130">Hai đối tượng cùng mang số 130</h3>
+<p>Trong 1.191 bản ghi, mình lọc tên có đuôi <code>.txt</code> với bit xóa <code>0x200</code> được bật. Hai tệp nghiệp vụ trên cùng bị xóa lúc 04:58:13 UTC. Riêng <code>playlist_balladsong.txt</code> bị xóa trước đó gần bốn phút. Mình bỏ bộ lọc đuôi tệp và xem tiếp mọi sự kiện của record 130.</p>
+<pre><code class="language-powershell">$j = Import-Csv .\evidence\usn-journal.csv
+$j | Where-Object {
+    $_.name -like '*.txt' -and ([int]$_.reason -band 0x200)
+} | Format-Table time_utc,file_id,seq,name
+$j | Where-Object file_id -eq 130 | Format-Table offset,seq,reason,name</code></pre>
+<p>Đây là ba mốc ngày 07/09/2026 theo UTC. Offset tính bằng byte từ đầu stream <code>$J</code>.</p>
+<table><thead><tr><th>Offset</th><th>UTC</th><th>Record, seq</th><th>Sự kiện</th></tr></thead><tbody>
+<tr><td>65360</td><td>04:18:47.085270</td><td>(130,1)</td><td>Tạo <code>playlist_balladsong.txt</code></td></tr>
+<tr><td>68960</td><td>04:54:23.356453</td><td>(130,1)</td><td>Xóa và đóng tệp</td></tr>
+<tr><td>70016</td><td>04:54:23.383099</td><td>(130,2)</td><td>Tạo thư mục <code>hr_57</code></td></tr>
+</tbody></table>
+<p>Ở offset 68960, <code>0x80000200</code> kết hợp hai cờ <code>FILE_DELETE</code> và <code>CLOSE</code> theo <a href="https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-usn_record_v2">đặc tả USN_RECORD_V2</a>. Chỉ 26,646 mili giây sau, NTFS đã cấp lại record 130. Cột <code>seq</code> tăng từ 1 lên 2. Đây là cách <a href="https://learn.microsoft.com/en-us/windows/win32/devnotes/mft-segment-reference">tham chiếu NTFS</a> phân biệt hai lần sử dụng cùng một record.</p>
+<figure><a class="clip journal" href="For2/images/usn.jpg"><img src="For2/images/usn.jpg" alt="Các dòng CSV từ Archive đến hr_57, gồm sự kiện xóa ở offset 68960 và tạo ở 70016"></a><figcaption>Hình 3. Trong <a href="For2/target-usn-evidence.csv" download>CSV đã lọc</a>, so sánh hai dòng bắt đầu bằng <code>68960,130,1</code> và <code>70016,130,2</code>. Cột cuối cho thấy tên đã thay đổi.</figcaption></figure>
+<h3 id="duong-dan">Lần ngược từ tệp về thư mục gốc</h3>
+<p>Dòng tạo tệp bắt đầu bằng <code>65360,130,1,129,1</code>. Hai số cuối là tham chiếu thư mục cha. Mình tìm dòng có <code>file_id=129</code> và <code>seq=1</code>, đọc được <code>ops_7B</code>. Nếu chỉ tìm số 129, mình còn gặp <code>ops_6B</code> ở sequence 2. Hai cái tên chỉ lệch một ký tự nhưng thuộc hai cây thư mục khác nhau.</p>
+<p>Lặp lại thao tác đó đến thư mục gốc <code>(5,5)</code>, rồi đảo thứ tự, mình có bảng dưới đây. Mỗi dòng là một sự kiện tạo với reason <code>0x100</code>. Có thể kiểm tra từng bước bằng cách so cột cha với tham chiếu ở dòng ngay phía trên.</p>
+<table><thead><tr><th>Offset</th><th>Tên</th><th>Tham chiếu</th><th>Cha</th></tr></thead><tbody><tr><td>64576</td><td><code>Archive</code></td><td>(125,1)</td><td>(5,5)</td></tr>
+<tr><td>64736</td><td><code>legal_14</code></td><td>(126,1)</td><td>(125,1)</td></tr>
+<tr><td>64896</td><td><code>proj_F3</code></td><td>(127,1)</td><td>(126,1)</td></tr>
+<tr><td>65056</td><td><code>vault_CA</code></td><td>(128,1)</td><td>(127,1)</td></tr>
+<tr><td>65216</td><td><code>ops_7B</code></td><td>(129,1)</td><td>(128,1)</td></tr>
+<tr><td>65360</td><td><code>playlist_balladsong.txt</code></td><td>(130,1)</td><td>(129,1)</td></tr>
+</tbody></table>
+<p>Mình kiểm tra thêm các sự kiện từ lúc tạo đến lúc xóa. Không có lần đổi tên hay di chuyển nào trong chuỗi này, nên đường dẫn lúc tạo vẫn đúng ở thời điểm tệp bị xóa.</p>
+<h3 id="kiem-tra">Kiểm tra lại và nộp flag</h3>
+<p>Để làm lại từ ảnh gốc, đặt <a href="For2/solve_for2.py" download>solve_for2.py</a> cạnh <code>raw.E01</code> rồi chạy các lệnh sau. Script dùng Dissect để đọc journal, xuất CSV cho bước lọc ở trên và dựng lại đường dẫn của ứng viên đã xác định trong bài.</p>
+<pre><code class="language-powershell">python -m pip install dissect.evidence dissect.ntfs
+python .\solve_for2.py .\raw.E01 --evidence-dir .\evidence
+(Get-Content .\evidence\result.json -Raw | ConvertFrom-Json).path</code></pre>
+<p>Khi đối chiếu với bộ đọc NTFS ban đầu, cả 1.191 bản ghi đều khớp về offset, tên, tham chiếu tệp và thư mục cha. Phần còn lại là cách biểu diễn đường dẫn.</p>
+<p>Hai bản ghi <code>$I</code> trong Thùng rác giữ đường dẫn bắt đầu bằng <code>E:\</code> của những tệp khác. Mình thử thêm ký tự ổ đĩa này và bị chấm sai. Hệ thống nhận chuỗi bắt đầu ngay ở <code>Archive</code>, dùng dấu <code>\</code> giữa các thành phần và giữ nguyên tên tệp ở cuối.</p>
+</div><div class="wu-flag"><span class="wu-flag-label">FOR02 · FLAG</span><code>CSCV2026{Archive\legal_14\proj_F3\vault_CA\ops_7B\playlist_balladsong.txt}</code></div></section></article>
+<footer class="wu-foot"><a href="../../blog.html?type=writeup#journal-library">← Field Notes</a><a href="#top">Về đầu trang ↑</a></footer></main>
+<script>
+const links = [...document.querySelectorAll('.wu-toc a')];
+const targets = links.map(a => document.getElementById(a.hash.slice(1)));
+function markSection(){
+  let current=0;
+  targets.forEach((el,i)=>{if(el.getBoundingClientRect().top<=110)current=i});
+  links.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',markSection,{passive:true});
+markSection();
+</script></body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Đọc phần dư sau marker kết thúc JPEG ở frame 488 của bản ghi TCP.">
+  <title>The Artifact · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">WARM UP · NETWORK FORENSICS</div><h1>The Artifact</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>13 / 14</span></div></header>
+<p class="wu-intro">Ảnh JPEG mở bình thường nhưng trình xem ảnh dừng trước khi đọc hết dữ liệu TCP. Phần chênh lệch giữa hai điểm kết thúc chính là thứ mình cần.</p><nav class="wu-toc"><ul><li><a href="#s1">Đừng để phần mở rộng đánh lừa</a></li><li><a href="#s2">Đặt con trỏ ngay sau FF D9</a></li><li><a href="#result">Flag</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Đừng để phần mở rộng đánh lừa</h2>
+<p>Tên file là <code>extraction.pcapng</code>, nhưng bốn byte đầu là <code>d4 c3 b2 a1</code>: đây là PCAP cổ điển little-endian. Mình mở bằng Wireshark, lọc <code>tcp.port == 8000 &amp;&amp; tcp.len &gt; 0</code> rồi tìm chữ ký <code>ff d8 ff</code> trong dữ liệu trả về.</p>
+<p>Frame 488 đi từ cổng 8000 tới 50936. Phần dữ liệu bắt đầu bằng <code>FF D8 FF E0</code> và có chữ JFIF. Đây là lý do mình kiểm tra marker kết thúc JPEG thay vì chỉ xuất ảnh rồi mở bằng trình xem.</p>
+<h2 id="s2">2. Đặt con trỏ ngay sau FF D9</h2>
+<p>Trong khung Packet Bytes, hai byte <code>FF D9</code> kết thúc ảnh nhưng chưa kết thúc payload. Byte liền sau tại offset tuyệt đối <code>0x1033c</code> là chữ f. Mình giới hạn phép đọc trong frame này để tránh lẫn header của frame tiếp theo.</p>
+<figure><a href="evidence.png"><img src="evidence.png" alt="Ảnh chụp khi kiểm chứng lại: marker EOI và phần đuôi thực tế của frame 488."></a><figcaption>Ảnh chụp khi kiểm chứng lại: marker EOI và phần đuôi thực tế của frame 488.</figcaption></figure><pre><code>from pathlib import Path
+import struct
+b = Path(&#x27;extraction.pcapng&#x27;).read_bytes()
+assert b[:4].hex() == &#x27;d4c3b2a1&#x27;
+off = 0xfff5  # header của frame 488 trong bản capture này
+size = struct.unpack_from(&#x27;&lt;I&#x27;, b, off + 8)[0]
+pkt = b[off+16:off+16+size]
+start = pkt.index(bytes.fromhex(&#x27;ffd8ffe0&#x27;))
+end = pkt.index(bytes.fromhex(&#x27;ffd9&#x27;), start) + 2
+assert off + 16 + end == 0x1033c
+print(pkt[end:].decode(&#x27;ascii&#x27;).strip())</code></pre><p>Nếu công cụ xuất ảnh cắt đúng ở End of Image thì phần thông điệp này sẽ bị loại bỏ. Giữ lại capture gốc cho phép kiểm tra cả phần nằm ngoài cấu trúc JPEG.</p>
+<p><code>extraction.pcapng · 82,209 byte · SHA-256: 7f9fe7900371595d4f185e1111075227fca77c92aeb40550452171b2435922dc</code></p></article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">FLAG</span><code>flag{n3tw0rk_f0r3ns1cs_v3ry_n0isy}</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../green-vs-red/index.html">Green vs Red →</a></footer></main></body></html>

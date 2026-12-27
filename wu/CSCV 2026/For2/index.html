@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CSCV 2026 Chung khảo FOR02 · Dựng lại đường dẫn tệp đã xóa từ USN Journal khi NTFS đã cấp lại record MFT.">
+  <title>CSCV 2026 - Chung khảo · FOR02 NTFS | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .wu-body .clip {display:block;overflow:hidden;border:1px solid var(--line);border-radius:10px}
+.wu-body .clip img {max-width:none;width:100%;border:0;border-radius:0}
+.folder {aspect-ratio:970/204}
+.wu-body .folder img {width:191.55%}
+.journal {max-width:733px;margin:auto;aspect-ratio:733/654}
+.journal img {margin-top:-10.8%!important}
+.wu-body figcaption {font-size:13px}
+.wu-body table {font-variant-numeric:tabular-nums}
+.wu-body td:first-child {white-space:nowrap}
+@media(max-width:600px){.wu-body th,.wu-body td{padding:6px;font-size:12px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+  <main class="wu-shell">
+    <a class="wu-back" href="../index.html">← MỤC LỤC CSCV 2026</a>
+    <img class="wu-banner" src="../../../images/cscv-2026-banner.jpg" alt="Cybersecurity Student Contest 2026">
+    <header class="wu-head">
+<div class="wu-kicker">CSCV 2026 · CHUNG KHẢO · FORENSICS / FOR02</div>
+<h1>Khôi phục đường dẫn tệp đã xóa trên NTFS</h1>
+<div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-10-21">21/10/2026</time><span>181 điểm · 38 lượt giải</span><span>NTFS · USN Journal · MFT</span></div>
+</header>
+<p class="wu-intro">Chỉ trong 27 mili giây, record 130 của NTFS chuyển từ một tệp văn bản sang một thư mục. Nếu lần theo record này trong bảng MFT hiện tại, mình sẽ đi nhầm ngay từ bước đầu.</p>
+<nav class="wu-toc" aria-label="Mục lục bài viết"><ul>
+<li><a href="#anh-dia">Vùng trống bị ghi đè, còn tìm được gì?</a></li>
+<li><a href="#record-130">Hai đối tượng cùng mang số 130</a></li>
+<li><a href="#duong-dan">Lần ngược từ tệp về thư mục gốc</a></li>
+<li><a href="#kiem-tra">Kiểm tra lại và nộp flag</a></li>
+</ul></nav>
+<article class="wu-body">
+<h2 id="anh-dia">Vùng trống bị ghi đè, còn tìm được gì?</h2>
+<p>Máy trạm bị xâm nhập. Kẻ tấn công đã xóa dữ liệu rồi ghi đè toàn bộ vùng trống trên phân vùng. Chi tiết giúp mình chọn hướng giải nằm ở dòng cuối của đề. Để lấy flag, mình chỉ cần biết tệp từng có tên gì và nằm trong thư mục nào.</p>
+<figure><a href="images/de-bai.png"><img src="images/de-bai.png" alt="Đề FOR02 của CSCV 2026 và mã SHA-256 của raw.E01"></a><figcaption>Hình 1. Mẫu <code>&lt;full_filepath&gt;</code> gợi ý cần giữ cả tên tệp ở cuối đường dẫn.</figcaption></figure>
+<p>Mình kiểm tra <code>raw.E01</code> bằng PowerShell. SHA-256 trùng với giá trị trên đề.</p>
+<pre><code class="language-powershell">(Get-FileHash .\raw.E01 -Algorithm SHA256).Hash.ToLower()
+c98969cbd394ae92f9bf449c1657e7b230a9050daa953dc04950657ee5bd7e24</code></pre>
+<figure><div class="clip folder"><img src="images/raw-e01.jpg" alt="File Explorer hiển thị raw.E01 trong thư mục for2, dung lượng 6.650.324 KB"></div><figcaption>Hình 2. Ổ F trong thanh địa chỉ là nơi mình lưu ảnh đĩa để phân tích.</figcaption></figure>
+<p>Mở luồng dữ liệu bên trong E01, mình gặp boot sector NTFS ngay tại offset 0. Volume có nhãn <code>Data</code>. Trong <code>$MFT</code>, bảng ghi thông tin tệp và thư mục của NTFS, mình vẫn đọc được tên một số tệp đã xóa như <code>Contract appendix 13.txt</code> và <code>Rollout plan 5.txt</code>.</p>
+<p>Cả hai tên đều có vẻ liên quan đến dữ liệu nội bộ. Để phân biệt các ứng viên, mình chuyển sang <code>$Extend\$UsnJrnl:$J</code>. Nhật ký này lưu tên đối tượng, tham chiếu đến thư mục cha và lý do thay đổi ở thời điểm xảy ra sự kiện. Nhờ vậy mình có thể tìm cả những tên đã biến mất khỏi MFT hiện tại.</p>
+<h2 id="record-130">Hai đối tượng cùng mang số 130</h2>
+<p>Trong 1.191 bản ghi, mình lọc tên có đuôi <code>.txt</code> với bit xóa <code>0x200</code> được bật. Hai tệp nghiệp vụ trên cùng bị xóa lúc 04:58:13 UTC. Riêng <code>playlist_balladsong.txt</code> bị xóa trước đó gần bốn phút. Mình bỏ bộ lọc đuôi tệp và xem tiếp mọi sự kiện của record 130.</p>
+<pre><code class="language-powershell">$j = Import-Csv .\evidence\usn-journal.csv
+$j | Where-Object {
+    $_.name -like '*.txt' -and ([int]$_.reason -band 0x200)
+} | Format-Table time_utc,file_id,seq,name
+$j | Where-Object file_id -eq 130 | Format-Table offset,seq,reason,name</code></pre>
+<p>Đây là ba mốc ngày 07/09/2026 theo UTC. Offset tính bằng byte từ đầu stream <code>$J</code>.</p>
+<table><thead><tr><th>Offset</th><th>UTC</th><th>Record, seq</th><th>Sự kiện</th></tr></thead><tbody>
+<tr><td>65360</td><td>04:18:47.085270</td><td>(130,1)</td><td>Tạo <code>playlist_balladsong.txt</code></td></tr>
+<tr><td>68960</td><td>04:54:23.356453</td><td>(130,1)</td><td>Xóa và đóng tệp</td></tr>
+<tr><td>70016</td><td>04:54:23.383099</td><td>(130,2)</td><td>Tạo thư mục <code>hr_57</code></td></tr>
+</tbody></table>
+<p>Ở offset 68960, <code>0x80000200</code> kết hợp hai cờ <code>FILE_DELETE</code> và <code>CLOSE</code> theo <a href="https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-usn_record_v2">đặc tả USN_RECORD_V2</a>. Chỉ 26,646 mili giây sau, NTFS đã cấp lại record 130. Cột <code>seq</code> tăng từ 1 lên 2. Đây là cách <a href="https://learn.microsoft.com/en-us/windows/win32/devnotes/mft-segment-reference">tham chiếu NTFS</a> phân biệt hai lần sử dụng cùng một record.</p>
+<figure><a class="clip journal" href="images/usn.jpg"><img src="images/usn.jpg" alt="Các dòng CSV từ Archive đến hr_57, gồm sự kiện xóa ở offset 68960 và tạo ở 70016"></a><figcaption>Hình 3. Trong <a href="target-usn-evidence.csv" download>CSV đã lọc</a>, so sánh hai dòng bắt đầu bằng <code>68960,130,1</code> và <code>70016,130,2</code>. Cột cuối cho thấy tên đã thay đổi.</figcaption></figure>
+<h2 id="duong-dan">Lần ngược từ tệp về thư mục gốc</h2>
+<p>Dòng tạo tệp bắt đầu bằng <code>65360,130,1,129,1</code>. Hai số cuối là tham chiếu thư mục cha. Mình tìm dòng có <code>file_id=129</code> và <code>seq=1</code>, đọc được <code>ops_7B</code>. Nếu chỉ tìm số 129, mình còn gặp <code>ops_6B</code> ở sequence 2. Hai cái tên chỉ lệch một ký tự nhưng thuộc hai cây thư mục khác nhau.</p>
+<p>Lặp lại thao tác đó đến thư mục gốc <code>(5,5)</code>, rồi đảo thứ tự, mình có bảng dưới đây. Mỗi dòng là một sự kiện tạo với reason <code>0x100</code>. Có thể kiểm tra từng bước bằng cách so cột cha với tham chiếu ở dòng ngay phía trên.</p>
+<table><thead><tr><th>Offset</th><th>Tên</th><th>Tham chiếu</th><th>Cha</th></tr></thead><tbody><tr><td>64576</td><td><code>Archive</code></td><td>(125,1)</td><td>(5,5)</td></tr>
+<tr><td>64736</td><td><code>legal_14</code></td><td>(126,1)</td><td>(125,1)</td></tr>
+<tr><td>64896</td><td><code>proj_F3</code></td><td>(127,1)</td><td>(126,1)</td></tr>
+<tr><td>65056</td><td><code>vault_CA</code></td><td>(128,1)</td><td>(127,1)</td></tr>
+<tr><td>65216</td><td><code>ops_7B</code></td><td>(129,1)</td><td>(128,1)</td></tr>
+<tr><td>65360</td><td><code>playlist_balladsong.txt</code></td><td>(130,1)</td><td>(129,1)</td></tr>
+</tbody></table>
+<p>Mình kiểm tra thêm các sự kiện từ lúc tạo đến lúc xóa. Không có lần đổi tên hay di chuyển nào trong chuỗi này, nên đường dẫn lúc tạo vẫn đúng ở thời điểm tệp bị xóa.</p>
+<h2 id="kiem-tra">Kiểm tra lại và nộp flag</h2>
+<p>Để làm lại từ ảnh gốc, đặt <a href="solve_for2.py" download>solve_for2.py</a> cạnh <code>raw.E01</code> rồi chạy các lệnh sau. Script dùng Dissect để đọc journal, xuất CSV cho bước lọc ở trên và dựng lại đường dẫn của ứng viên đã xác định trong bài.</p>
+<pre><code class="language-powershell">python -m pip install dissect.evidence dissect.ntfs
+python .\solve_for2.py .\raw.E01 --evidence-dir .\evidence
+(Get-Content .\evidence\result.json -Raw | ConvertFrom-Json).path</code></pre>
+<p>Khi đối chiếu với bộ đọc NTFS ban đầu, cả 1.191 bản ghi đều khớp về offset, tên, tham chiếu tệp và thư mục cha. Phần còn lại là cách biểu diễn đường dẫn.</p>
+<p>Hai bản ghi <code>$I</code> trong Thùng rác giữ đường dẫn bắt đầu bằng <code>E:\</code> của những tệp khác. Mình thử thêm ký tự ổ đĩa này và bị chấm sai. Hệ thống nhận chuỗi bắt đầu ngay ở <code>Archive</code>, dùng dấu <code>\</code> giữa các thành phần và giữ nguyên tên tệp ở cuối.</p>
+</article>
+<div class="wu-flag"><span class="wu-flag-label">FOR02 · FLAG</span><code>CSCV2026{Archive\legal_14\proj_F3\vault_CA\ops_7B\playlist_balladsong.txt}</code></div>
+<p class="wu-foot"><a href="../index.html">← Mục lục CSCV 2026</a></p>
+</main></body></html>

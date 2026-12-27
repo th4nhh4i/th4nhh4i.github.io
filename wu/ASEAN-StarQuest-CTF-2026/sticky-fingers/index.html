@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Từ ký tự ổ E: đến thư mục TOKEN- trong ShellBag. Vì sao hai chuỗi giống nhau chỉ là một bằng chứng?">
+  <title>Sticky Fingers · ASEAN StarQuest CTF 2026 | Th4nhH4i</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('th4nhh4i-appearance-v1'));
+      if (['violet', 'blue', 'amber', 'red'].includes(saved?.palette)) document.documentElement.dataset.palette = saved.palette;
+      if (['midnight', 'slate', 'black'].includes(saved?.surface)) document.documentElement.dataset.surface = saved.surface;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../../assets/css/appearance.css?v=11">
+  <style>
+    :root { --bg:#0d0d14;--panel:#171720;--line:#30303f;--text:#f3f1fa;--muted:#aaa7ba;--purple:#4d93ff;--lime:#7fe3f0; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0;background:var(--bg);color:var(--text);font:15px/1.75 'Plus Jakarta Sans',system-ui,sans-serif; }
+    a { color:var(--lime);overflow-wrap:anywhere; }
+    a:hover { color:var(--purple); }
+    .wu-shell { width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 90px; }
+    .wu-back { display:inline-block;margin-bottom:20px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none; }
+    .wu-back:hover { color:var(--lime); }
+    .wu-banner { display:block;width:100%;max-height:250px;object-fit:cover;border:1px solid var(--line);border-radius:14px; }
+    .wu-head { padding:28px 0 26px;border-bottom:1px solid var(--line); }
+    .wu-kicker { color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.13em; }
+    h1 { margin:12px 0 15px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.035em; }
+    .wu-meta { display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--muted);font:11px 'DM Mono',monospace; }
+    .wu-intro { margin:23px 0;color:var(--muted); }
+    .wu-toc { margin:25px 0 38px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel); }
+    .wu-toc::before { content:'TRONG BÀI VIẾT';display:block;color:var(--purple);font:10px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-toc ul { margin:10px 0 0;padding-left:20px; }
+    .wu-toc li { margin:4px 0; }
+    .wu-toc a { text-decoration:none;color:var(--text);font-size:13px; }
+    .wu-toc a:hover { color:var(--lime); }
+    .wu-body h2 { margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-size:26px;line-height:1.35;letter-spacing:-.025em;scroll-margin-top:24px; }
+    .wu-body h3 { margin:28px 0 10px;color:var(--purple);font-size:19px;scroll-margin-top:24px; }
+    .wu-body p,.wu-body li { color:#d6d4e1; }
+    .wu-body p { margin:14px 0; }
+    .wu-body li { margin:5px 0; }
+    .wu-body figure { margin:24px 0; }
+    .wu-body figure img { display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--line);border-radius:10px; }
+    .wu-body figcaption { margin-top:7px;color:var(--muted);font-size:11px;text-align:center; }
+    .wu-body code { padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:#d9d0ff;font:0.9em 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-body pre { overflow:auto;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel); }
+    .wu-body pre code { padding:0;border:0;background:none;color:#c9e7ff;line-height:1.6;overflow-wrap:normal; }
+    .wu-body blockquote { margin:18px 0;padding:5px 18px;border-left:2px solid var(--purple);border-radius:0 8px 8px 0;background:var(--panel); }
+    .wu-body blockquote p { margin:9px 0; }
+    .wu-body table { display:block;width:100%;margin:18px 0;overflow-x:auto;border-collapse:collapse;font-size:13px; }
+    .wu-body th,.wu-body td { padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top; }
+    .wu-body th { background:var(--panel);color:var(--purple); }
+    .wu-flag { margin-top:22px;padding:20px 22px;border:1px solid var(--purple);border-radius:12px;background:var(--panel);box-shadow:0 0 24px rgba(77,147,255,.12); }
+    .wu-flag-label { display:block;margin-bottom:9px;color:var(--purple);font:11px 'DM Mono',monospace;letter-spacing:.1em; }
+    .wu-flag code { color:var(--text);font:600 clamp(13px,2vw,19px) 'DM Mono',monospace;overflow-wrap:anywhere; }
+    .wu-foot { margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.8 'DM Mono',monospace; }
+    @media (max-width:600px) { .wu-shell { width:calc(100% - 32px);padding-top:24px; } .wu-body h2 { font-size:22px; } .wu-body pre { padding:12px; } .wu-banner { max-height:160px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="wu-shell"><a class="wu-back" href="../index.html">← MỤC LỤC STARQUEST 2026</a>
+<img class="wu-banner" src="../banner.svg" alt="ASEAN StarQuest CTF 2026"><header class="wu-head"><div class="wu-kicker">STARQUEST 2026 · WINDOWS FORENSICS</div><h1>Sticky Fingers</h1><div class="wu-meta"><span>Th4nhH4i</span><time datetime="2026-12-25">25/12/2026</time><span>02 / 14</span></div></header>
+<p class="wu-intro">USB đã rời máy nhưng Explorer vẫn nhớ đường dẫn từng mở. Mình cần nối được ổ đĩa với đúng người dùng, rồi xác định bản sao nào trong Registry còn hiệu lực.</p><nav class="wu-toc"><ul><li><a href="#s1">Ổ E: thuộc về thiết bị nào?</a></li><li><a href="#s2">Đi theo thứ tự Explorer lưu lại</a></li><li><a href="#s3">Phân biệt cell trống với cell đang dùng</a></li><li><a href="#result">Token khôi phục</a></li></ul></nav><article class="wu-body"><h2 id="s1">1. Ổ E: thuộc về thiết bị nào?</h2>
+<p>Mình bắt đầu ở <code>SYSTEM\MountedDevices</code>. Giá trị <code>\DosDevices\E:</code> và một mục <code>\??\Volume{…}</code> có cùng dữ liệu nhị phân. So sánh dữ liệu thay vì chỉ dựa vào ký tự ổ giúp tránh nhầm khi Windows gán lại E: cho thiết bị khác.</p>
+<p>Từ model và serial của thiết bị, mình đối chiếu <code>ControlSet001\Enum\USBSTOR</code> với dòng Hardware initiated trong <code>setupapi.dev.log</code>. Sau đó mình tìm GUID volume trong <code>MountPoints2</code> của NTUSER.DAT. SetupAPI cho biết máy đã nhận thiết bị; ShellBag mới là nơi mình tìm dấu vết duyệt thư mục.</p>
+<h2 id="s2">2. Đi theo thứ tự Explorer lưu lại</h2>
+<p>Trong <code>UsrClass.dat</code>, mình mở <code>Local Settings\Software\Microsoft\Windows\Shell\BagMRU</code>. Ở từng cấp, đọc chỉ số little-endian trong <code>MRUListEx</code> rồi đi tiếp vào khóa con mang chỉ số đó. <code>FFFFFFFF</code> đánh dấu kết thúc danh sách.</p>
+<p>Mục gốc có kiểu 0x2F và chứa E:. Các mục thư mục có kiểu 0x31. Hai tên xuất hiện trên nhánh này là <code>Confidential_Payroll</code> và <code>Executive_Comp</code>. Ở cấp cuối cùng, tên bắt đầu bằng <code>TOKEN-</code> và theo sau là 102 ký tự hex.</p>
+<h2 id="s3">3. Phân biệt cell trống với cell đang dùng</h2>
+<p>Cùng một tên xuất hiện ở 0x17e525 và 0x17e6f7. Đọc kích thước cell dưới dạng số nguyên có dấu cho kết quả +264 và −272. Trong hive, dấu âm cho biết cell đã được cấp phát. Vì vậy mình lấy bản thứ hai, thay vì coi hai kết quả tìm kiếm là hai lần truy cập.</p>
+<figure><a href="evidence.png"><img src="evidence.png" alt="Ảnh chụp khi kiểm chứng lại: hai cell chứa cùng một token, chỉ cell có kích thước âm đang được dùng."></a><figcaption>Ảnh chụp khi kiểm chứng lại: hai cell chứa cùng một token, chỉ cell có kích thước âm đang được dùng.</figcaption></figure><pre><code>from pathlib import Path
+import struct
+b = Path(&#x27;UsrClass.dat&#x27;).read_bytes()
+assert struct.unpack_from(&#x27;&lt;i&#x27;, b, 0x17e6c8)[0] == -272
+s = b[0x17e6f7:0x17e6f7+216].decode(&#x27;utf-16le&#x27;)
+assert s.startswith(&#x27;TOKEN-&#x27;)
+token = bytes.fromhex(s[6:])
+assert len(token) == 51
+print(token.decode(&#x27;ascii&#x27;))</code></pre><p>Kết quả khớp từng byte với bản trích đã lưu. Tên thư mục không chứa cặp ngoặc nhọn nên mình giữ nguyên token, không tự thêm tiền tố. ShellBag cho thấy đường dẫn đã được duyệt, chưa chứng minh tài liệu đã được sao chép.</p>
+<p><code>UsrClass.dat · 1,568,768 byte · SHA-256: 478920d85501356a193d73f055c0d2e60783a59ff5c8e9eed734c3fc434ff92e</code></p></article>
+<div class="wu-flag" id="result"><span class="wu-flag-label">TOKEN KHÔI PHỤC</span><code>usb_sn1ff_sh3llb4g-8e74997a1e763169d9d30fdf08f2f778</code></div><footer class="wu-foot"><a href="../index.html">← Mục lục</a><a href="writeup.md" download>Tải Markdown ↓</a><a href="../echoes-of-exfiltration/index.html">Echoes of Exfiltration →</a></footer></main></body></html>
