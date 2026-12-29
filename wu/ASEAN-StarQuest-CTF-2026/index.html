@@ -48,7 +48,7 @@
     @media(prefers-reduced-motion:reduce) { .entry { transition:none; } }
   .entry+.entry{margin-top:14px}.wu-body pre{white-space:pre-wrap;overflow-wrap:anywhere}.wu-body pre code{overflow-wrap:anywhere}.wu-body img{width:100%}.wu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,.wu-body h2{overflow-wrap:anywhere}
 .score-grid,.gallery{display:grid;gap:14px;margin:22px 0;grid-template-columns:repeat(2,minmax(0,1fr))}.score-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.score-grid div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 17px;font-size:12px;color:var(--muted)}.score-grid strong{display:block;font:500 clamp(21px,3vw,29px) 'DM Mono',monospace;color:var(--lime)}.gallery figure{margin:0}.gallery a{display:grid;align-items:center;background:#060d19;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1.25;cursor:zoom-in}.gallery a:hover{border-color:var(--purple)}.gallery img{width:100%;height:auto;display:block}.gallery figcaption{color:var(--muted);margin:8px 2px;font-size:12px}@media(max-width:620px){.score-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery{grid-template-columns:1fr}.gallery a{aspect-ratio:auto}}
-</style>
+#certificate .score-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))} #certificate strong{font-size:clamp(18px,2vw,22px)}</style>
 </head>
 <body>
 <main class="shell"><a class="back" href="../../blog.html?type=writeup#journal-library">← FIELD NOTES</a><img class="banner" src="image.png" width="940" height="529" alt="Poster ASEAN StarQuest CTF 2026"><header><div class="eyebrow">CTF WRITEUPS · TH4NHH4I</div><h1>ASEAN StarQuest CTF 2026</h1><p class="intro">Mình thi với tài khoản <strong>le.h</strong> · ĐH Gia Định · Việt Nam. Ở thời điểm chụp bảng xếp hạng, mình đứng thứ 40 với 5.000 điểm và 25 bài giải đúng.</p>
@@ -70,4 +70,17 @@
 <li class="entry"><a href="echo-kem/index.html"><span class="entry-no">11</span><span><span class="entry-label">CRYPTO · GHI CHÚ PHÒNG THỦ</span><span class="entry-title">Echo KEM</span><span class="entry-desc">Đọc đúng vai trò của bản ghi trao đổi khóa, dữ liệu AES-CTR và thông điệp telemetry.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
 <li class="entry"><a href="rogue-mdm-core/index.html"><span class="entry-no">12</span><span><span class="entry-label">ANDROID · JNI</span><span class="entry-title">Rogue MDM Core</span><span class="entry-desc">Đối chiếu APK với bản phân tích x86-64, lần từ verifyEnrollment trong DEX đến hai thư viện native.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section><section><div class="list-head"><h2>OSINT · Xác định giao lộ</h2><span class="count">01 BÀI VIẾT</span></div><ol class="toc-list"><li class="entry"><a href="the-chemistry-teacher/index.html"><span class="entry-no">15</span><span><span class="entry-label">OSINT · GEOLOCATION</span><span class="entry-title">The Chemistry Teacher</span><span class="entry-desc">Từ Ortity và Oliang đến giao lộ Wuchang: đối chiếu bảy ảnh để đọc biển hiệu BOSCH.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section><section><div class="list-head"><h2>Warm Up</h2><span class="count">02 BÀI VIẾT</span></div><p class="intro" style="margin-bottom:16px">Mình khởi động với hai bài Forensics: The Artifact và Green vs Red.</p><ol class="toc-list">
 <li class="entry"><a href="the-artifact/index.html"><span class="entry-no">13</span><span><span class="entry-label">NETWORK FORENSICS</span><span class="entry-title">The Artifact</span><span class="entry-desc">Đọc phần dư sau marker kết thúc JPEG ở frame 488 của bản ghi TCP.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
-<li class="entry"><a href="green-vs-red/index.html"><span class="entry-no">14</span><span><span class="entry-label">IMAGE FORENSICS</span><span class="entry-title">Green vs Red</span><span class="entry-desc">Tách chữ trắng khỏi nền chấm màu bằng phép so sánh hai kênh G và R.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section></main></body></html>
+<li class="entry"><a href="green-vs-red/index.html"><span class="entry-no">14</span><span><span class="entry-label">IMAGE FORENSICS</span><span class="entry-title">Green vs Red</span><span class="entry-desc">Tách chữ trắng khỏi nền chấm màu bằng phép so sánh hai kênh G và R.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li></ol></section>
+<section id="certificate">
+<div class="list-head"><h2>Certificate Details</h2></div>
+<div class="score-grid" lang="en">
+<div><strong>ThanhHai</strong>Name</div>
+<div><strong>Gold</strong>Award</div>
+<div><strong>5,000</strong>Final Score</div>
+<div><strong>19/12/2026</strong>Event Date</div>
+</div>
+<div class="gallery"><figure style="grid-column:1/-1">
+<a href="40.png" target="_blank" rel="noopener" style="aspect-ratio:auto"><img src="40.png" width="3508" height="1973" loading="lazy" alt="Chứng nhận Gold Award của ThanhHai tại ASEAN StarQuest CTF 2026"></a>
+<figcaption>ASEAN StarQuest CTF 2026 · Nhấn vào chứng nhận để xem ảnh gốc.</figcaption>
+</figure></div>
+</section></main></body></html>

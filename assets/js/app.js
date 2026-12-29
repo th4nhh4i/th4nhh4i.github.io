@@ -547,6 +547,7 @@
       ['images/ctf-team-focus.jpg', 'Tập trung giải thử thách cùng đồng đội']
     ],
     certificates: [
+      ['wu/ASEAN-StarQuest-CTF-2026/40.png', 'ASEAN StarQuest CTF 2026 — Gold Award'],
       ['images/CCEP_certificate.jpg', 'CCEP — Certificate of Achievement'],
       ['images/1.jpg', 'Bằng khen CTF'],
       ['images/3.jpg', 'Chứng nhận cuộc thi'],
