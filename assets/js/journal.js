@@ -6,6 +6,42 @@
   const grid = document.getElementById('blogGrid');
   if (!grid) return;
   const cards = [...grid.querySelectorAll('.note-card')];
+  for (const card of cards) {
+    const link = card.querySelector('.note-title a');
+    if (!link) continue;
+    link.draggable = false;
+    const title = document.createElement('span');
+    title.append(...link.childNodes);
+    link.append(title);
+    link.addEventListener('click', event => {
+      const selection = window.getSelection();
+      if (event.detail && selection && !selection.isCollapsed && title.contains(selection.anchorNode)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    });
+
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'copy-title';
+    copy.title = 'Sao chép tiêu đề';
+    copy.setAttribute('aria-label', copy.title + ' ' + title.textContent.trim());
+    copy.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span role="status"></span>';
+    const status = copy.querySelector('span');
+    let timer;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(title.textContent.trim());
+        status.textContent = 'Đã sao chép';
+      } catch {
+        window.getSelection().selectAllChildren(title);
+        status.textContent = 'Nhấn Ctrl/Cmd + C';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { status.textContent = ''; }, 2000);
+    });
+    card.querySelector('.note-meta')?.append(copy);
+  }
   const search = document.getElementById('blogSearch');
   const sort = document.getElementById('blogSort');
   const filters = [...document.querySelectorAll('.blog-filter-btn')];

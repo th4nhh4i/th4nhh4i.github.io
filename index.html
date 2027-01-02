@@ -39,6 +39,7 @@
   <script src="assets/js/app.js?v=14" defer></script>
   <script src="assets/js/latest-posts.js?v=2" defer></script>
   <script src="assets/js/portfolio-experience.js?v=1" defer></script>
+  <script defer src="assets/js/visitors.js"></script>
 </head>
 <body>
   <div class="portfolio-loader" role="status" aria-label="Đang mở portfolio">
@@ -446,7 +447,7 @@
     </section>
   </main>
 
-  <footer class="site-footer section-shell"><a class="brand" href="#home">th4nhh4i<span>.</span></a><button id="motion-toggle" class="motion-toggle mono" type="button" aria-pressed="true">Hiệu ứng <span data-motion-state>ON</span> <span class="motion-indicator"></span></button><a class="back-top" href="#home" aria-label="Về đầu trang">↑</a></footer>
+  <footer class="site-footer section-shell"><a class="brand" href="#home">th4nhh4i<span>.</span></a><small data-visitors hidden></small><button id="motion-toggle" class="motion-toggle mono" type="button" aria-pressed="true">Hiệu ứng <span data-motion-state>ON</span> <span class="motion-indicator"></span></button><a class="back-top" href="#home" aria-label="Về đầu trang">↑</a></footer>
 
   <dialog id="terminal-dialog" class="terminal-dialog" aria-labelledby="terminal-title"><div class="terminal-heading"><div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div><h2 id="terminal-title">visitor@th4nhh4i: ~/evidence</h2><button class="terminal-close" type="button" aria-label="Đóng terminal">×</button></div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite"><p class="lime-text">Welcome to the evidence room.</p><p>Gõ <strong>help</strong> để xem lệnh. Thử <strong>strings evidence.bin</strong> hoặc <strong>ledger</strong>.</p></div><form id="terminal-form" class="terminal-form"><label for="terminal-input"><span class="lime-text">visitor</span><span class="muted">@th4nhh4i</span> ~ $</label><input id="terminal-input" name="command" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nhập lệnh terminal" placeholder="help"><button type="submit" aria-label="Chạy lệnh">↵</button></form><div class="terminal-foot mono">TAB ĐỂ GỢI Ý · ↑ / ↓ LỊCH SỬ · A LOT OF CURIOSITY.</div></dialog>
   <dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-caption"><button class="gallery-close" type="button" aria-label="Đóng ảnh">×</button><img id="gallery-image" alt=""><p id="gallery-caption"></p></dialog>

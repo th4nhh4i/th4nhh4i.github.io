@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="assets/css/journal.css">
   <link rel="stylesheet" href="assets/css/evidence.css?v=16">
   <link rel="stylesheet" href="assets/css/appearance.css?v=11">
-  <link rel="stylesheet" href="assets/css/blog-reference.css?v=9">
+  <link rel="stylesheet" href="assets/css/blog-reference.css?v=11">
   <script src="assets/js/appearance.js?v=4"></script>
   <script>
     /* Chạy sớm: bật reveal và phủ màn nếu vừa chuyển trang; tự gỡ nếu app.js không tải được. */
@@ -35,7 +35,8 @@
     })();
   </script>
   <script src="assets/js/app.js?v=6" defer></script>
-  <script src="assets/js/journal.js?v=3" defer></script>
+  <script src="assets/js/journal.js?v=4" defer></script>
+  <script defer src="assets/js/visitors.js"></script>
 </head>
 <body class="journal-page">
   <svg class="note-sprite" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -588,7 +589,7 @@
 
   <footer class="journal-footer">
     <a class="brand" href="index.html" data-transition-label="Portfolio.">th4nhh4i<span>.</span></a>
-    <p>© 2026 LÊ THANH HẢI · FIELD NOTES</p>
+    <p>© 2026 LÊ THANH HẢI · FIELD NOTES<small data-visitors hidden></small></p>
     <button id="motion-toggle" class="motion-toggle mono" type="button" aria-pressed="true">Hiệu ứng <span data-motion-state>ON</span> <span class="motion-indicator"></span></button>
     <a href="#main">Lên đầu trang <span aria-hidden="true">↑</span></a>
   </footer>

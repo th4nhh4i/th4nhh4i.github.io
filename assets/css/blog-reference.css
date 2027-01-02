@@ -257,3 +257,22 @@
   .journal-page.is-lab-view .note-meta { margin-left: 0; }
 }
 .journal-page .note-cover-poster { object-fit: contain; object-position: center; padding-bottom: 24px; }
+
+/* Keep the title selectable above the stretched card link. */
+.note-title a, .note-title a > span {
+  -webkit-user-drag: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.note-title a > span { position: relative; z-index: 2; cursor: text; }
+.note-meta .copy-title {
+  position: relative; z-index: 3; margin: -6px 0 -6px auto;
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border: 0; background: transparent; color: inherit; cursor: pointer;
+}
+.copy-title:hover, .copy-title:focus-visible { color: var(--purple); }
+.note-meta .copy-title span:not(:empty) {
+  position: absolute; right: 100%; white-space: nowrap;
+  padding: 4px 8px; border-radius: 5px; background: #22283a; color: white;
+}
+.journal-page.is-lab-view .note-meta .copy-title svg { display: block; }
